@@ -1,0 +1,22 @@
+# Orbit website redesign
+- [x] Rebuild all eight try-on styles as distinct, realistic 3D optical frames with beveled acetate/metal parts, mottled tortoiseshell/gold/ink finishes, perspective camera convergence, side-face width fitting, and head occlusion; verify across styles, finishes, downloads, and layouts.
+- [x] Replace the flat camera overlay with complete 3D glasses, nose-bridge anchoring, ear-directed temples, face occlusion, and matching downloads; verify fitting and phone layouts.
+- [x] Build a 180° head-turn glasses experience with adaptive temple arms, directional lighting, moving reflections, stable profile tracking, and matching downloads; verify across the yaw range and phone layouts.
+- [x] Expand glasses try-on to eight photorealistic styles with temple depth, lens reflections, head-angle perspective, and matching saved previews; verify tracking and mobile layouts.
+- [x] Upgrade glasses try-on with photorealistic frames, accurate fitting, and smooth interpolated tracking; verify camera, downloads, and mobile layouts.
+- [x] Add private AI camera glasses try-on with four shapes, colors, fit controls, local PNG downloads, multilingual copy, and navigation/service links.
+- [x] Refresh shared header spacing, actions, navigation and service spacing; replace the navbar language strip with a compact selector.
+- [x] Improve Addis Ababa and Shola Megenagna search copy and page metadata; verify 23 pages at three sizes and language navigation.
+- [ ] Add confirmed clinic hours — waiting for clinic hours from the user.
+- [ ] Create a new Google Business listing after checking for duplicates — paused at the user’s request to connect later; also awaiting confirmed address, phone, and hours.
+- [x] Remove the AI Care Guide and requested homepage text; verify 23 pages at phone, tablet, and desktop sizes, language selection, navigation, images, and appointment review.
+- [x] Add responsive hero images and lightweight placeholders, coordinated page-opening variants, and verify mobile loading.
+- [x] Enhance every page opening with Orbit imagery and gentle, reduced-motion-aware animation; verify desktop/mobile.
+- [x] Match the Kopetzki reference composition and interactions across Orbit pages, then verify desktop/mobile.
+- [x] Inspect original website, recover assets, identify crash and broken integrations.
+- [x] Build shared identity, homepage, complete inner pages, and profile/details pages.
+- [x] Add honest appointment preparation, accessible navigation, and defensive text handling.
+- [x] Verify routes, images, forms, mobile layouts, and actual development performance; record HANDOFF.md.
+- [ ] Enable real appointment delivery and calling — blocked by verified endpoint and confirmed clinic phone number.
+- [ ] Finalize hours, surgery arrangements, clinic-approved privacy and media — blocked by confirmed clinic information.
+- [ ] Add production canonical/sitemap/structured data and verify production performance — blocked by production domain and publishing.
