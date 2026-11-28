@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { ArrowRight, RotateCcw, MoveHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
@@ -327,7 +327,7 @@ export function EyeExplorer3D({
           <h3>{activePart.label}</h3>
           <p>{activePart.detail}</p>
           <Button variant="orbit" asChild>
-            <Link to="/services/$slug" params={{ slug: activePart.serviceSlug }}>
+            <Link to={`/services/${activePart.serviceSlug}`}>
               {t.eyeModel.exploreService} <ArrowRight />
             </Link>
           </Button>

@@ -1,5 +1,5 @@
 import { Component, useEffect, useRef, useState, type ReactNode } from "react";
-import { Link, useLocation } from "@tanstack/react-router";
+import { Link, useLocation } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -188,8 +188,11 @@ export function Header() {
               <Link
                 key={item.to}
                 to={item.to}
-                activeOptions={{ exact: item.exact }}
-                activeProps={{ "aria-current": "page" }}
+                aria-current={
+                  item.exact
+                    ? location.pathname === item.to ? "page" : undefined
+                    : location.pathname.startsWith(item.to) ? "page" : undefined
+                }
               >
                 {t.nav[item.key]}
               </Link>
@@ -197,7 +200,7 @@ export function Header() {
           </nav>
           <div className="header-end">
             <LanguageSwitcher compact />
-            <Link className="header-contact" to="/appointment" search={{ service: "help" }}>
+            <Link className="header-contact" to="/appointment?service=help">
               {t.nav.appointment}
             </Link>
             <Sheet open={open} onOpenChange={setOpen}>
@@ -217,8 +220,11 @@ export function Header() {
                     <SheetClose asChild key={item.to}>
                       <Link
                         to={item.to}
-                        activeOptions={{ exact: item.exact }}
-                        activeProps={{ "aria-current": "page" }}
+                        aria-current={
+                          item.exact
+                            ? location.pathname === item.to ? "page" : undefined
+                            : location.pathname.startsWith(item.to) ? "page" : undefined
+                        }
                       >
                         {t.nav[item.key]}
                       </Link>
@@ -226,8 +232,7 @@ export function Header() {
                   ))}
                   <Button variant="orbit" asChild>
                     <Link
-                      to="/appointment"
-                      search={{ service: "help" }}
+                      to="/appointment?service=help"
                       onClick={() => setOpen(false)}
                     >
                       {t.nav.appointment}
@@ -257,7 +262,7 @@ export function AppointmentButton({
   const { t } = useI18n();
   return (
     <Button variant="orbit" size={large ? "lg" : "default"} asChild>
-      <Link to="/appointment" search={{ service }}>
+      <Link to={`/appointment?service=${encodeURIComponent(service)}`}>
         {t.nav.appointment} <ArrowRight />
       </Link>
     </Button>
@@ -393,7 +398,7 @@ export function Footer() {
               <br />
               {t.footer.sub2}
             </p>
-            <Link className="contact-band-cta" to="/appointment" search={{ service: "help" }}>
+            <Link className="contact-band-cta" to="/appointment?service=help">
               {t.footer.cta}
             </Link>
           </Reveal>
@@ -418,7 +423,7 @@ export function Footer() {
 
           <div className="footer-glass-bottom">
             <div>
-              <Link to="/appointment" search={{ service: "help" }} className="footer-hero-link">
+              <Link to="/appointment?service=help" className="footer-hero-link">
                 {t.footer.cta}
               </Link>
             </div>
@@ -439,7 +444,7 @@ export function Footer() {
                 <h3>{t.footer.yourVisit}</h3>
                 <ul>
                   <li>
-                    <Link to="/appointment" search={{ service: "help" }}>
+                    <Link to="/appointment?service=help">
                       {t.footer.requestAppt}
                     </Link>
                   </li>
@@ -570,8 +575,7 @@ export function ServiceList({ all = false }: { all?: boolean }) {
         return (
           <Reveal key={service.slug} variant="fade-up" delay={(index % 3) * 80} className="flex">
             <Link
-              to="/services/$slug"
-              params={{ slug: service.slug }}
+              to={`/services/${service.slug}`}
               className="service-item w-full"
             >
               <span className="service-index">{String(index + 1).padStart(2, "0")}</span>
@@ -596,8 +600,7 @@ export function SpecialistGrid() {
         <Reveal key={person.slug} variant="fade-up" delay={index * 90}>
           <Link
             className="specialist-card block"
-            to="/specialists/$slug"
-            params={{ slug: person.slug }}
+            to={`/specialists/${person.slug}`}
           >
             <div className="specialist-photo">
               <img src={person.image} alt={person.name} width="400" height="500" loading="lazy" />

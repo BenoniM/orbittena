@@ -1,21 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { pageHead, images, clinic } from "@/lib/orbit";
+import { images, clinic } from "@/lib/orbit";
 import background from "@/assets/architectural-hero.webp.asset.json";
 import { AppointmentButton } from "@/components/orbit/site";
 import { ScrollHero } from "@/components/orbit/scroll-hero";
 import { Reveal } from "@/components/orbit/motion";
 import { useI18n } from "@/lib/i18n";
-
-export const Route = createFileRoute("/contact")({
-  head: () =>
-    pageHead(
-      "Visit Orbit in Shola Megenagna, Addis Ababa",
-      "Find Orbit Eye Center in Shola Megenagna, Addis Ababa, and contact the clinic about your visit.",
-      images.optical,
-    ),
-  component: Contact,
-});
+import { usePageHead } from "@/lib/usePageHead";
 
 const HERO_IMAGES = [
   {
@@ -48,8 +38,12 @@ const HERO_IMAGES = [
   },
 ];
 
-function Contact() {
+export default function Contact() {
   const { t } = useI18n();
+  usePageHead(
+    "Visit Orbit in Shola Megenagna, Addis Ababa",
+    "Find Orbit Eye Center in Shola Megenagna, Addis Ababa, and contact the clinic about your visit.",
+  );
   return (
     <>
       <ScrollHero title={t.pages.contact.title} images={HERO_IMAGES} variant={5} />

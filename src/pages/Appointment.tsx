@@ -1,9 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState, type FormEvent } from "react";
-import { z } from "zod";
-import { zodValidator } from "@tanstack/zod-adapter";
+import { useSearchParams } from "react-router-dom";
 import {
-  pageHead,
   images,
   services,
   clinic,
@@ -14,18 +11,10 @@ import { ContactDetails } from "@/components/orbit/site";
 import { ScrollHero } from "@/components/orbit/scroll-hero";
 import { Reveal } from "@/components/orbit/motion";
 import { useI18n } from "@/lib/i18n";
+import { usePageHead } from "@/lib/usePageHead";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
-export const Route = createFileRoute("/appointment")({
-  validateSearch: zodValidator(z.object({ service: z.string().optional().default("help") })),
-  head: () =>
-    pageHead(
-      "Request an appointment",
-      "Plan your eye-care visit to Orbit Eye Center. Appointment dates require clinic confirmation.",
-      images.consultation,
-    ),
-  component: Appointment,
-});
+
 const HERO_IMAGES = [
   {
     src: "https://images.pexels.com/photos/5996698/pexels-photo-5996698.jpeg?auto=compress&cs=tinysrgb&w=600",
@@ -49,7 +38,7 @@ const HERO_IMAGES = [
   },
   {
     src: images.children,
-    alt: "Children’s eye care visit",
+    alt: "Children's eye care visit",
   },
   {
     src: "https://images.pexels.com/photos/5201882/pexels-photo-5201882.jpeg?auto=compress&cs=tinysrgb&w=600",
@@ -57,14 +46,19 @@ const HERO_IMAGES = [
   },
 ];
 
-function Appointment() {
-  const search = Route.useSearch();
+export default function Appointment() {
+  const [searchParams] = useSearchParams();
+  const serviceParam = searchParams.get("service") ?? "help";
   const { t } = useI18n();
+  usePageHead(
+    "Request an appointment",
+    "Plan your eye-care visit to Orbit Eye Center. Appointment dates require clinic confirmation.",
+  );
   const [values, setValues] = useState<AppointmentInput>({
     name: "",
     phone: "",
     email: "",
-    service: services.some((item) => item.slug === search.service) ? search.service : "help",
+    service: services.some((item) => item.slug === serviceParam) ? serviceParam : "help",
     date: "",
   });
   const [errors, setErrors] = useState<Partial<Record<keyof AppointmentInput, string>>>({});

@@ -1,6 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { images, pageHead, services } from "@/lib/orbit";
+import { images, services } from "@/lib/orbit";
 import background from "@/assets/architectural-hero.webp.asset.json";
 import {
   SpecialistGrid,
@@ -20,15 +20,8 @@ import {
 import { EyeExplorer3D } from "@/components/orbit/eye-explorer";
 import { TryOnPromo } from "@/components/orbit/try-on-promo";
 import { useI18n } from "@/lib/i18n";
-export const Route = createFileRoute("/")({
-  head: () =>
-    pageHead(
-      "Eye clinic in Addis Ababa — Shola Megenagna",
-      "Orbit Eye Center in Shola Megenagna, Addis Ababa offers eye examinations, glasses, retina, glaucoma, cataract and children’s eye care. Plan your specialist visit.",
-      images.hero,
-    ),
-  component: Home,
-});
+import { usePageHead } from "@/lib/usePageHead";
+
 const PATH_IMAGES = [
   "https://images.pexels.com/photos/5752263/pexels-photo-5752263.jpeg?auto=compress&cs=tinysrgb&w=1200",
   "https://images.pexels.com/photos/5996704/pexels-photo-5996704.jpeg?auto=compress&cs=tinysrgb&w=1200",
@@ -54,14 +47,18 @@ const SERVICE_SCROLL_IMAGES = [
   "https://images.pexels.com/photos/5996600/pexels-photo-5996600.jpeg",
 ];
 
-function Home() {
+export default function Home() {
   const { t } = useI18n();
+  usePageHead(
+    "Eye clinic in Addis Ababa — Shola Megenagna",
+    "Orbit Eye Center in Shola Megenagna, Addis Ababa offers eye examinations, glasses, retina, glaucoma, cataract and children's eye care. Plan your specialist visit.",
+  );
   return (
     <>
       <section className="reference-hero">
         <ParallaxBackground
           src={images.hero}
-          alt="Eye examination imagery preserved from Orbit’s original website"
+          alt="Eye examination imagery preserved from Orbit's original website"
           priority
           strength={36}
         />
@@ -76,13 +73,13 @@ function Home() {
             </span>
           </h1>
           <div className="reference-hero-links">
-            <Link to="/services/$slug" params={{ slug: "eye-examinations" }}>
+            <Link to="/services/eye-examinations">
               {t.hero.linkExam}
             </Link>
-            <Link to="/services/$slug" params={{ slug: "retina-care" }}>
+            <Link to="/services/retina-care">
               {t.hero.linkSpecialist}
             </Link>
-            <Link to="/services/$slug" params={{ slug: "pediatric-eye-care" }}>
+            <Link to="/services/pediatric-eye-care">
               {t.hero.linkKids}
             </Link>
             <Link className="reference-cta" to="/services">
@@ -149,7 +146,7 @@ function Home() {
           backgroundSrc={background.url}
           paths={t.home.paths.map((path, index) => ({
             ...path,
-            imageSrc: PATH_IMAGES[index % PATH_IMAGES.length],
+            imageSrc: PATH_IMAGES[index % PATH_IMAGES.length] ?? PATH_IMAGES[0]!,
           }))}
         />
       </SectionBoundary>
@@ -186,7 +183,7 @@ function Home() {
                 slug: service.slug,
                 name: copy?.name ?? service.name,
                 description: copy?.description ?? service.description,
-                imageSrc: SERVICE_SCROLL_IMAGES[index % SERVICE_SCROLL_IMAGES.length],
+                imageSrc: SERVICE_SCROLL_IMAGES[index % SERVICE_SCROLL_IMAGES.length] ?? service.image,
               };
             })}
           />
@@ -211,7 +208,7 @@ function Home() {
           </Reveal>
           <Reveal variant="fade-up" delay={100}>
             <p>{t.home.calloutSub}</p>
-            <Link className="reference-cta" to="/appointment" search={{ service: "help" }}>
+            <Link className="reference-cta" to="/appointment?service=help">
               {t.nav.appointment} <ArrowRight />
             </Link>
           </Reveal>

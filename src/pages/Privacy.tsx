@@ -1,18 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { pageHead, images } from "@/lib/orbit";
+import { images } from "@/lib/orbit";
 import { PageIntro } from "@/components/orbit/site";
 import { useI18n } from "@/lib/i18n";
-export const Route = createFileRoute("/privacy")({
-  head: () =>
-    pageHead(
-      "Privacy information",
-      "How the Orbit website currently handles appointment form information and external links.",
-      images.optical,
-    ),
-  component: Privacy,
-});
-function Privacy() {
+import { usePageHead } from "@/lib/usePageHead";
+
+export default function Privacy() {
   const { t } = useI18n();
+  usePageHead(
+    "Privacy information",
+    "How the Orbit website currently handles appointment form information and external links.",
+  );
   return (
     <>
       <PageIntro
@@ -26,7 +22,7 @@ function Privacy() {
         <div className="container max-w-3xl">
           <h2>Appointment details</h2>
           <p className="mt-5 mb-8">
-            The appointment form keeps entered values only in the current page’s memory. With no
+            The appointment form keeps entered values only in the current page's memory. With no
             connected booking service, this website does not send or save those values. They are not
             placed in browser storage or page addresses.
           </p>

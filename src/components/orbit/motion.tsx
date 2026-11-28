@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { HeroImage } from "@/components/orbit/hero-image";
 
@@ -280,7 +280,7 @@ export function IdeaScrollSection({
       stage.style.setProperty("--outer-inset", `${outerInset.toFixed(3)}%`);
       stage.style.setProperty("--inner-size", `${innerSize.toFixed(3)}%`);
       stage.style.setProperty("--final-opacity", finalOpacity.toFixed(4));
-      stage.dataset.storyHidden = storyOpacity <= 0.02 ? "true" : "false";
+      stage.dataset["storyHidden"] = storyOpacity <= 0.02 ? "true" : "false";
     };
 
     const onScroll = () => {
@@ -566,8 +566,7 @@ export function ServiceScrollSection({
                   <h3>{item.name}</h3>
                   <p>{item.description}</p>
                   <Link
-                    to="/services/$slug"
-                    params={{ slug: item.slug }}
+                    to={`/services/${item.slug}`}
                     className="service-scroll-cta"
                   >
                     {learnMoreLabel} <ArrowRight aria-hidden="true" />

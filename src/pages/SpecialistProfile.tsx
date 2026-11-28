@@ -1,24 +1,23 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { pageHead, specialists, services } from "@/lib/orbit";
+import { Link, useParams, Navigate } from "react-router-dom";
+import { specialists, services } from "@/lib/orbit";
 import { PageIntro, AppointmentButton } from "@/components/orbit/site";
 import { Reveal } from "@/components/orbit/motion";
 import { ArrowUpRight } from "lucide-react";
-export const Route = createFileRoute("/specialists/$slug")({
-  loader: ({ params }) => {
-    const person = specialists.find((item) => item.slug === params.slug);
-    if (!person) throw notFound();
-    return person;
-  },
-  head: ({ loaderData }) =>
-    pageHead(
-      loaderData?.name ?? "Specialist unavailable",
-      loaderData ? `${loaderData.name}, ${loaderData.title}, at Orbit Eye Center in Shola Megenagna, Addis Ababa. Contact the clinic to confirm consultation availability.` : "Meet Orbit Eye Center’s specialists in Addis Ababa.",
-      loaderData?.image,
-    ),
-  component: Profile,
-});
-function Profile() {
-  const person = Route.useLoaderData();
+import { usePageHead } from "@/lib/usePageHead";
+
+export default function SpecialistProfile() {
+  const { slug } = useParams<{ slug: string }>();
+  const person = specialists.find((item) => item.slug === slug);
+
+  usePageHead(
+    person?.name ?? "Specialist unavailable",
+    person
+      ? `${person.name}, ${person.title}, at Orbit Eye Center in Shola Megenagna, Addis Ababa. Contact the clinic to confirm consultation availability.`
+      : "Meet Orbit Eye Center's specialists in Addis Ababa.",
+  );
+
+  if (!person) return <Navigate to="/specialists" replace />;
+
   return (
     <>
       <PageIntro eyebrow="Our specialists" title={person.name} description={person.title} image={person.image} imageAlt={person.name} portrait />
@@ -28,7 +27,7 @@ function Profile() {
             <h2>Area of care</h2>
             <p>{person.description}</p>
             <p>
-              This profile reflects the name, portrait, and specialty published on Orbit’s original
+              This profile reflects the name, portrait, and specialty published on Orbit's original
               website. Contact the clinic to confirm consultation availability.
             </p>
             <h2>Related services</h2>
@@ -38,8 +37,7 @@ function Profile() {
                 <Link
                   className="text-link flex mb-4"
                   key={item.slug}
-                  to="/services/$slug"
-                  params={{ slug: item.slug }}
+                  to={`/services/${item.slug}`}
                 >
                   {item.name}
                   <ArrowUpRight />

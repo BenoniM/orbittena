@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { ArrowRight, Camera, Sparkles } from "lucide-react";
 import { HeroImage } from "@/components/orbit/hero-image";
 import { GlassesFrame } from "@/components/orbit/glasses-frames";

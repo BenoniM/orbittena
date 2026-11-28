@@ -1,20 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { Camera, Lightbulb, ScanFace } from "lucide-react";
 import { VirtualTryOn } from "@/components/orbit/virtual-try-on";
 import { ScrollHero } from "@/components/orbit/scroll-hero";
 import { Reveal } from "@/components/orbit/motion";
-import { images, pageHead } from "@/lib/orbit";
+import { images } from "@/lib/orbit";
 import { useI18n } from "@/lib/i18n";
-
-export const Route = createFileRoute("/try-on")({
-  head: () =>
-    pageHead(
-      "Virtual glasses try-on in Addis Ababa",
-      "Compare rectangle, round, cat-eye and aviator glasses shapes with Orbit Eye Center’s private, on-device AI camera try-on. No camera video is uploaded.",
-      images.optical,
-    ),
-  component: TryOnPage,
-});
+import { usePageHead } from "@/lib/usePageHead";
 
 const tipIcons = [Lightbulb, Camera, ScanFace];
 
@@ -33,7 +23,7 @@ const HERO_IMAGES = [
   },
   {
     src: images.optical,
-    alt: "Eyeglasses from Orbit’s optical service",
+    alt: "Eyeglasses from Orbit's optical service",
   },
   {
     src: "https://images.pexels.com/photos/5752315/pexels-photo-5752315.jpeg?auto=compress&cs=tinysrgb&w=600",
@@ -49,8 +39,12 @@ const HERO_IMAGES = [
   },
 ];
 
-function TryOnPage() {
+export default function TryOnPage() {
   const { t } = useI18n();
+  usePageHead(
+    "Virtual glasses try-on in Addis Ababa",
+    "Compare rectangle, round, cat-eye and aviator glasses shapes with Orbit Eye Center's private, on-device AI camera try-on. No camera video is uploaded.",
+  );
   return (
     <>
       <ScrollHero title={t.tryOn.title} images={HERO_IMAGES} variant={2} />

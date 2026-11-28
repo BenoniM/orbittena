@@ -1,18 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { pageHead, images } from "@/lib/orbit";
+import { images } from "@/lib/orbit";
 import { PageIntro, FAQList, AppointmentButton } from "@/components/orbit/site";
 import { useI18n } from "@/lib/i18n";
-export const Route = createFileRoute("/faq")({
-  head: () =>
-    pageHead(
-      "Common questions",
-      "Practical answers about appointments, children’s eye care, and visiting Orbit Eye Center in Addis Ababa.",
-      images.children,
-    ),
-  component: FAQ,
-});
-function FAQ() {
+import { usePageHead } from "@/lib/usePageHead";
+
+export default function FAQ() {
   const { t } = useI18n();
+  usePageHead(
+    "Common questions",
+    "Practical answers about appointments, children's eye care, and visiting Orbit Eye Center in Addis Ababa.",
+  );
   return (
     <>
       <PageIntro

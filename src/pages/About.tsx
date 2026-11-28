@@ -1,19 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { pageHead, images } from "@/lib/orbit";
+import { images } from "@/lib/orbit";
 import { WhyOrbit, SpecialistGrid, Journey } from "@/components/orbit/site";
 import { ScrollHero } from "@/components/orbit/scroll-hero";
 import { EyeExplorer3D } from "@/components/orbit/eye-explorer";
 import { useI18n } from "@/lib/i18n";
-
-export const Route = createFileRoute("/about")({
-  head: () =>
-    pageHead(
-      "About Orbit",
-      "Meet the people and approach behind Orbit Eye Center’s specialist eye care in Addis Ababa.",
-      images.consultation,
-    ),
-  component: About,
-});
+import { usePageHead } from "@/lib/usePageHead";
 
 const HERO_IMAGES = [
   {
@@ -46,8 +36,12 @@ const HERO_IMAGES = [
   },
 ];
 
-function About() {
+export default function About() {
   const { t } = useI18n();
+  usePageHead(
+    "About Orbit",
+    "Meet the people and approach behind Orbit Eye Center's specialist eye care in Addis Ababa.",
+  );
   return (
     <>
       <ScrollHero title={t.pages.about.title} images={HERO_IMAGES} variant={0} />

@@ -1,32 +1,32 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { pageHead, services, specialists } from "@/lib/orbit";
+import { Link, useParams, Navigate } from "react-router-dom";
+import { services, specialists } from "@/lib/orbit";
 import { PageIntro, AppointmentButton } from "@/components/orbit/site";
 import { Reveal } from "@/components/orbit/motion";
 import { EyeCareIllustration, getServiceIllustration } from "@/components/orbit/illustrations";
 import { TryOnPromo } from "@/components/orbit/try-on-promo";
 import { useI18n } from "@/lib/i18n";
+import { usePageHead } from "@/lib/usePageHead";
 import { ArrowUpRight } from "lucide-react";
-export const Route = createFileRoute("/services/$slug")({
-  loader: ({ params }) => {
-    const service = services.find((item) => item.slug === params.slug);
-    if (!service) throw notFound();
-    return service;
-  },
-  head: ({ loaderData }) =>
-    pageHead(
-      loaderData?.name ?? "Service unavailable",
-      loaderData ? `${loaderData.description} Explore ${loaderData.name.toLowerCase()} at Orbit Eye Center in Shola Megenagna, Addis Ababa. Contact the clinic to plan an assessment.` : "Explore eye care at Orbit Eye Center in Addis Ababa.",
-      loaderData?.image,
-    ),
-  component: ServiceDetail,
-});
-function ServiceDetail() {
-  const service = Route.useLoaderData();
+
+export default function ServiceDetail() {
+  const { slug } = useParams<{ slug: string }>();
+  const service = services.find((item) => item.slug === slug);
   const { t } = useI18n();
+
+  usePageHead(
+    service?.name ?? "Service unavailable",
+    service
+      ? `${service.description} Explore ${service.name.toLowerCase()} at Orbit Eye Center in Shola Megenagna, Addis Ababa. Contact the clinic to plan an assessment.`
+      : "Explore eye care at Orbit Eye Center in Addis Ababa.",
+  );
+
+  if (!service) return <Navigate to="/services" replace />;
+
   const localized = t.servicesText[service.slug];
   const serviceName = localized?.name ?? service.name;
   const serviceDesc = localized?.description ?? service.description;
   const team = specialists.filter((person) => person.services.includes(service.slug));
+
   return (
     <>
       <PageIntro
@@ -35,7 +35,7 @@ function ServiceDetail() {
         title={serviceName}
         description={serviceDesc}
         image={service.image}
-        imageAlt={`${serviceName} imagery from Orbit’s original website`}
+        imageAlt={`${serviceName} imagery from Orbit's original website`}
       />
       <section className="section">
         <div className="container detail-layout">
@@ -57,7 +57,7 @@ function ServiceDetail() {
               <img
                 className="detail-image"
                 src={service.image}
-                alt={`${serviceName} image from Orbit’s original website`}
+                alt={`${serviceName} image from Orbit's original website`}
                 width="800"
                 height="650"
               />
@@ -72,8 +72,7 @@ function ServiceDetail() {
                   <Link
                     key={person.slug}
                     className="text-link flex"
-                    to="/specialists/$slug"
-                    params={{ slug: person.slug }}
+                    to={`/specialists/${person.slug}`}
                   >
                     {person.name}
                     <ArrowUpRight />
@@ -103,8 +102,7 @@ function ServiceDetail() {
                 <Reveal key={item.slug} variant="fade-up" delay={index * 75} className="flex">
                   <Link
                     className="service-item w-full"
-                    to="/services/$slug"
-                    params={{ slug: item.slug }}
+                    to={`/services/${item.slug}`}
                   >
                     <span className="service-index">{String(index + 1).padStart(2, "0")}</span>
                     <h3>{t.servicesText[item.slug]?.name ?? item.name}</h3>

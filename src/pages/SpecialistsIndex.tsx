@@ -1,18 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { pageHead, images, specialists } from "@/lib/orbit";
+import { images, specialists } from "@/lib/orbit";
 import { SpecialistGrid } from "@/components/orbit/site";
 import { ScrollHero } from "@/components/orbit/scroll-hero";
 import { useI18n } from "@/lib/i18n";
-
-export const Route = createFileRoute("/specialists/")({
-  head: () =>
-    pageHead(
-      "Our specialists",
-      "Meet Orbit Eye Center’s specialists in retina, glaucoma, pediatric and neuro ophthalmology, and general ophthalmology in Shola Megenagna, Addis Ababa.",
-      images.consultation,
-    ),
-  component: Specialists,
-});
+import { usePageHead } from "@/lib/usePageHead";
 
 const HERO_IMAGES = [
   {
@@ -49,8 +39,12 @@ const HERO_IMAGES = [
   },
 ];
 
-function Specialists() {
+export default function SpecialistsIndex() {
   const { t } = useI18n();
+  usePageHead(
+    "Our specialists",
+    "Meet Orbit Eye Center's specialists in retina, glaucoma, pediatric and neuro ophthalmology, and general ophthalmology in Shola Megenagna, Addis Ababa.",
+  );
   return (
     <>
       <ScrollHero title={t.pages.specialists.title} images={HERO_IMAGES} variant={3} />

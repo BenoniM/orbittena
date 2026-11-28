@@ -1,25 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { pageHead, images, services } from "@/lib/orbit";
+import { Link } from "react-router-dom";
+import { images, services } from "@/lib/orbit";
 import { ScrollHero } from "@/components/orbit/scroll-hero";
 import { Reveal, ServiceScrollSection } from "@/components/orbit/motion";
 import { TryOnPromo } from "@/components/orbit/try-on-promo";
 import { useI18n } from "@/lib/i18n";
-
-export const Route = createFileRoute("/services/")({
-  head: () =>
-    pageHead(
-      "Eye care services in Addis Ababa",
-      "Explore eye examinations, prescription glasses, cataract, retina, glaucoma, children’s eye care and diagnostic imaging at Orbit Eye Center in Shola Megenagna, Addis Ababa.",
-      images.examination,
-    ),
-  component: Services,
-});
+import { usePageHead } from "@/lib/usePageHead";
 
 const HERO_IMAGES = [
-  {
-    src: images.children,
-    alt: "Children’s eye care examination",
-  },
+  { src: images.children, alt: "Children's eye care examination" },
   {
     src: "https://images.pexels.com/photos/12257633/pexels-photo-12257633.jpeg?auto=compress&cs=tinysrgb&w=600",
     alt: "Retinal scan and diagnostic imaging",
@@ -28,10 +16,7 @@ const HERO_IMAGES = [
     src: "https://images.pexels.com/photos/6749740/pexels-photo-6749740.jpeg?auto=compress&cs=tinysrgb&w=600",
     alt: "Eye examination in progress",
   },
-  {
-    src: images.examination,
-    alt: "Comprehensive clinical eye examination",
-  },
+  { src: images.examination, alt: "Comprehensive clinical eye examination" },
   {
     src: "https://images.pexels.com/photos/5201882/pexels-photo-5201882.jpeg?auto=compress&cs=tinysrgb&w=600",
     alt: "Slit lamp eye examination",
@@ -40,10 +25,7 @@ const HERO_IMAGES = [
     src: "https://images.pexels.com/photos/5752260/pexels-photo-5752260.jpeg?auto=compress&cs=tinysrgb&w=600",
     alt: "Ophthalmic diagnostic equipment",
   },
-  {
-    src: images.retina,
-    alt: "Retinal care and diagnostic assessment",
-  },
+  { src: images.retina, alt: "Retinal care and diagnostic assessment" },
 ];
 
 const SERVICE_SCROLL_IMAGES = [
@@ -59,8 +41,12 @@ const SERVICE_SCROLL_IMAGES = [
   images.examination,
 ];
 
-function Services() {
+export default function ServicesIndex() {
   const { t } = useI18n();
+  usePageHead(
+    "Eye care services in Addis Ababa",
+    "Explore eye examinations, prescription glasses, cataract, retina, glaucoma, children's eye care and diagnostic imaging at Orbit Eye Center in Shola Megenagna, Addis Ababa.",
+  );
   return (
     <>
       <ScrollHero title={t.pages.services.title} images={HERO_IMAGES} variant={1} />
