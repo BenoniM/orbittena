@@ -1,4 +1,4 @@
-import { Camera, Lightbulb, ScanFace } from "lucide-react";
+﻿import { Camera, Lightbulb, ScanFace } from "lucide-react";
 import { VirtualTryOn } from "@/components/orbit/virtual-try-on";
 import { ScrollHero } from "@/components/orbit/scroll-hero";
 import { Reveal } from "@/components/orbit/motion";
@@ -10,15 +10,15 @@ const tipIcons = [Lightbulb, Camera, ScanFace];
 
 const HERO_IMAGES = [
   {
-    src: "https://images.pexels.com/photos/30438344/pexels-photo-30438344.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/30438344/pexels-photo-30438344.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Optical lens close-up",
   },
   {
-    src: "https://images.pexels.com/photos/5996600/pexels-photo-5996600.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5996600/pexels-photo-5996600.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Trying on prescription spectacles",
   },
   {
-    src: "https://images.pexels.com/photos/5996698/pexels-photo-5996698.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5996698/pexels-photo-5996698.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Prescription glasses fitting",
   },
   {
@@ -26,15 +26,15 @@ const HERO_IMAGES = [
     alt: "Eyeglasses from Orbit's optical service",
   },
   {
-    src: "https://images.pexels.com/photos/5752315/pexels-photo-5752315.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5752315/pexels-photo-5752315.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Optical frames display",
   },
   {
-    src: "https://images.pexels.com/photos/5996704/pexels-photo-5996704.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5996704/pexels-photo-5996704.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Vision check for prescription lenses",
   },
   {
-    src: "https://images.pexels.com/photos/5752263/pexels-photo-5752263.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5752263/pexels-photo-5752263.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Eyewear consultation",
   },
 ];

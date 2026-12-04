@@ -94,6 +94,7 @@ function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
           </DropdownMenuTrigger>
           <DropdownMenuContent
             align="end"
+            sideOffset={0}
             className="language-menu"
             onMouseEnter={openMenu}
             onMouseLeave={scheduleClose}
@@ -270,32 +271,32 @@ export function AppointmentButton({
 }
 const CONTACT_BAND_IMAGES = [
   {
-    src: "https://images.pexels.com/photos/9574340/pexels-photo-9574340.jpeg?auto=compress&cs=tinysrgb&w=800",
+    src: "https://images.pexels.com/photos/9574340/pexels-photo-9574340.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Eye examination consultation at Orbit",
   },
   {
-    src: "https://images.pexels.com/photos/5996748/pexels-photo-5996748.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5996748/pexels-photo-5996748.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Specialist eye testing",
   },
   {
-    src: "https://images.pexels.com/photos/4039400/pexels-photo-4039400.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/4039400/pexels-photo-4039400.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Ophthalmologist speaking with a patient",
   },
   {
-    src: "https://images.pexels.com/photos/5201895/pexels-photo-5201895.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5201895/pexels-photo-5201895.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Eye care team",
   },
   {
-    src: "https://images.pexels.com/photos/7108406/pexels-photo-7108406.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/7108406/pexels-photo-7108406.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Patient eye care visit",
   },
   {
-    src: "https://images.pexels.com/photos/5754242/pexels-photo-5754242.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5754242/pexels-photo-5754242.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Clinical diagnostic equipment",
   },
 ];
 
-// Parallax strengths per card — varied so each image drifts at a different speed
+// Parallax strengths per card â€” varied so each image drifts at a different speed
 const CARD_PARALLAX_STRENGTHS = [55, -45, 70, -60, 50, -75] as const;
 
 export function Footer() {
@@ -470,7 +471,7 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Orbit Eye Center</span>
+          <span>Â© {new Date().getFullYear()} Orbit Eye Center</span>
           <Button
             variant="ghost"
             onClick={() =>
@@ -495,7 +496,7 @@ export function PageIntro({
   title,
   description,
   image = images.hero,
-  imageAlt = "Eye-care imagery preserved from Orbit’s original website",
+  imageAlt = "Eye-care imagery preserved from Orbitâ€™s original website",
   portrait = false,
   variant = "focus",
 }: {
@@ -625,7 +626,11 @@ export function FAQList({
 } = {}) {
   const { t } = useI18n();
   const [groupOpen, setGroupOpen] = useState(true);
+  const [openItems, setOpenItems] = useState<Record<string, boolean>>({});
   const list = t.faqsText.length ? t.faqsText : faqs;
+  const toggleItem = (question: string) => {
+    setOpenItems((prev) => ({ ...prev, [question]: !prev[question] }));
+  };
   return (
     <div className="faq-grid">
       <div className="faq-meta">
@@ -644,26 +649,40 @@ export function FAQList({
         )}
         {action && <div className="faq-meta-action">{action}</div>}
       </div>
-      {groupOpen ? (
-        <div className="faq-list">
-          {list.map(([question, answer]) => (
-            <details key={question}>
-              <summary>
-                <span>{question}</span>
-                <span className="faq-toggle" aria-hidden="true" />
-              </summary>
-              <p>{answer}</p>
-            </details>
-          ))}
+      <div className={`faq-group-panel ${groupOpen ? "is-open" : ""}`} aria-hidden={!groupOpen}>
+        <div className="faq-group-panel-inner">
+          <div className="faq-list">
+            {list.map(([question, answer]) => {
+              const isOpen = !!openItems[question];
+              return (
+                <div key={question} className={`faq-item ${isOpen ? "is-open" : ""}`}>
+                  <button
+                    type="button"
+                    className="faq-trigger"
+                    aria-expanded={isOpen}
+                    onClick={() => toggleItem(question)}
+                  >
+                    <span>{question}</span>
+                    <span className="faq-toggle" aria-hidden="true">
+                      [{isOpen ? "-" : "+"}]
+                    </span>
+                  </button>
+                  <div className={`faq-panel ${isOpen ? "is-open" : ""}`} aria-hidden={!isOpen}>
+                    <div className="faq-panel-inner">
+                      <p>{answer}</p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
-      ) : (
-        <div className="faq-list faq-list--collapsed" />
-      )}
+      </div>
     </div>
   );
 }
 const stepImages = [images.consultation, images.optical, images.examination, images.retina];
-export function Journey() {
+export function Journey({ showEyebrow = true }: { showEyebrow?: boolean } = {}) {
   const [active, setActive] = useState<number | null>(0);
   const { t } = useI18n();
   return (
@@ -673,7 +692,7 @@ export function Journey() {
           <Reveal variant="clip-up">
             <h2>{t.journey.title}</h2>
           </Reveal>
-          <div className="eyebrow">{t.journey.eyebrow}</div>
+          {showEyebrow && <div className="eyebrow">{t.journey.eyebrow}</div>}
         </div>
       </Reveal>
       <div className="container">
@@ -703,7 +722,7 @@ export function Journey() {
                   <div className="process-content">
                     <img
                       src={image}
-                      alt={`${step.caption}, illustrated with Orbit’s original imagery`}
+                      alt={`${step.caption}, illustrated with Orbitâ€™s original imagery`}
                       width="900"
                       height="550"
                       loading="lazy"

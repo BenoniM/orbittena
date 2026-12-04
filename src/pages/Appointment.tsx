@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+﻿import { useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   images,
@@ -17,11 +17,11 @@ import { ArrowUpRight, ShieldCheck } from "lucide-react";
 
 const HERO_IMAGES = [
   {
-    src: "https://images.pexels.com/photos/5996698/pexels-photo-5996698.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5996698/pexels-photo-5996698.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Planning an eye examination",
   },
   {
-    src: "https://images.pexels.com/photos/5752263/pexels-photo-5752263.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5752263/pexels-photo-5752263.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Patient eye care consultation",
   },
   {
@@ -33,7 +33,7 @@ const HERO_IMAGES = [
     alt: "Specialist consultation at Orbit Eye Center",
   },
   {
-    src: "https://images.pexels.com/photos/5997992/pexels-photo-5997992.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5997992/pexels-photo-5997992.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Patient appointment at the clinic",
   },
   {
@@ -41,7 +41,7 @@ const HERO_IMAGES = [
     alt: "Children's eye care visit",
   },
   {
-    src: "https://images.pexels.com/photos/5201882/pexels-photo-5201882.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5201882/pexels-photo-5201882.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Ophthalmic diagnostic check",
   },
 ];

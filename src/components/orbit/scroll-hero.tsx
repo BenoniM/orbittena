@@ -129,15 +129,27 @@ function splitTitleLines(title: string): string[] {
   ];
 }
 
+export type ScrollHeroDesign = "scatter" | "gallery" | "fullbleed";
+
+function resolveDesign(variant: number, design?: ScrollHeroDesign): ScrollHeroDesign {
+  if (design) return design;
+  if (variant === 1 || variant === 2) return "gallery";
+  if (variant === 5 || variant === 6) return "fullbleed";
+  return "scatter";
+}
+
 export function ScrollHero({
   title,
   images,
   variant = 0,
+  design,
 }: {
   title: string;
   images: ScrollHeroImage[];
   variant?: number;
+  design?: ScrollHeroDesign;
 }) {
+  const activeDesign = resolveDesign(variant, design);
   const stageRef = useRef<HTMLElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -153,6 +165,7 @@ export function ScrollHero({
   );
 
   useEffect(() => {
+    if (activeDesign !== "scatter") return;
     const stage = stageRef.current;
     if (!stage) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -201,7 +214,72 @@ export function ScrollHero({
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [cards.length]);
+  }, [activeDesign, cards.length]);
+
+  if (activeDesign === "gallery") {
+    const count = images.length;
+    const cols = count
+      ? [
+          [images[0 % count]!, images[5 % count]!],
+          [images[1 % count]!, images[6 % count]!],
+          [images[2 % count]!, images[0 % count]!],
+          [images[3 % count]!, images[1 % count]!],
+          [images[4 % count]!, images[2 % count]!],
+        ]
+      : [];
+    return (
+      <section className="gallery-hero" aria-label={title}>
+        <div className="gallery-hero-sticky">
+          <div className="container gallery-hero-header">
+            <h1 className="gallery-hero-title">
+              {titleLines.map((line, i) => (
+                <span key={i}>{line}</span>
+              ))}
+            </h1>
+          </div>
+        </div>
+        <div className="gallery-hero-columns" aria-hidden="true">
+          {cols.map((col, colIdx) => (
+            <div key={colIdx} className={`gallery-hero-col gallery-hero-col--${colIdx}`}>
+              {col.map((img, rowIdx) => (
+                <div key={`${img.src}-${colIdx}-${rowIdx}`} className="gallery-hero-tile">
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    style={{ objectPosition: img.objectPosition ?? "center center" }}
+                    loading={rowIdx === 0 ? "eager" : "lazy"}
+                    draggable={false}
+                  />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  if (activeDesign === "fullbleed") {
+    const bg = images[0];
+    return (
+      <section className="fullbleed-hero" aria-label={title}>
+        {bg && (
+          <img
+            src={bg.src}
+            alt={bg.alt}
+            className="fullbleed-hero-bg"
+            style={{ objectPosition: bg.objectPosition ?? "center center" }}
+            loading="eager"
+            draggable={false}
+          />
+        )}
+        <div className="fullbleed-hero-scrim" aria-hidden="true" />
+        <div className="container fullbleed-hero-content">
+          <h1 className="fullbleed-hero-title">{title}</h1>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section ref={stageRef} className="scroll-hero" aria-label={title}>

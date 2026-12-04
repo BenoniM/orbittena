@@ -1,4 +1,4 @@
-import { images, specialists } from "@/lib/orbit";
+﻿import { images, specialists } from "@/lib/orbit";
 import { SpecialistGrid } from "@/components/orbit/site";
 import { ScrollHero } from "@/components/orbit/scroll-hero";
 import { useI18n } from "@/lib/i18n";
@@ -6,7 +6,7 @@ import { usePageHead } from "@/lib/usePageHead";
 
 const HERO_IMAGES = [
   {
-    src: "https://images.pexels.com/photos/5996704/pexels-photo-5996704.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5996704/pexels-photo-5996704.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Specialist eye examination",
   },
   {
@@ -34,7 +34,7 @@ const HERO_IMAGES = [
     alt: "Doctor-patient eye care consultation",
   },
   {
-    src: "https://images.pexels.com/photos/5752265/pexels-photo-5752265.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5752265/pexels-photo-5752265.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Ophthalmic specialist team",
   },
 ];

@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+﻿import { ArrowUpRight } from "lucide-react";
 import { images, clinic } from "@/lib/orbit";
 import background from "@/assets/architectural-hero.webp.asset.json";
 import { AppointmentButton } from "@/components/orbit/site";
@@ -9,15 +9,15 @@ import { usePageHead } from "@/lib/usePageHead";
 
 const HERO_IMAGES = [
   {
-    src: "https://images.pexels.com/photos/33857834/pexels-photo-33857834.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/33857834/pexels-photo-33857834.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Orbit Eye Center welcoming environment",
   },
   {
-    src: "https://images.pexels.com/photos/5996698/pexels-photo-5996698.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5996698/pexels-photo-5996698.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Eye care visit consultation",
   },
   {
-    src: "https://images.pexels.com/photos/5752265/pexels-photo-5752265.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5752265/pexels-photo-5752265.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Patient care in Addis Ababa",
   },
   {
@@ -29,11 +29,11 @@ const HERO_IMAGES = [
     alt: "Planning your eye care visit",
   },
   {
-    src: "https://images.pexels.com/photos/6749740/pexels-photo-6749740.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/6749740/pexels-photo-6749740.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Eye examination suite",
   },
   {
-    src: "https://images.pexels.com/photos/5997992/pexels-photo-5997992.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5997992/pexels-photo-5997992.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Patient visit at Orbit",
   },
 ];

@@ -9,17 +9,17 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        orbit: "bg-primary text-primary-foreground hover:bg-primary/90 rounded-md font-medium",
+        default: "bg-primary text-primary-foreground hover:bg-accent hover:text-white",
+        orbit: "bg-primary text-primary-foreground hover:bg-accent hover:text-white rounded-md font-medium",
         editorial:
-          "bg-background text-foreground hover:bg-secondary rounded-md font-medium justify-between",
+          "bg-background text-foreground hover:bg-accent hover:text-white rounded-md font-medium justify-between",
         quiet:
-          "border border-primary/20 bg-background/70 text-primary hover:bg-secondary font-semibold",
+          "border border-primary/20 bg-background/70 text-primary hover:bg-accent hover:text-white hover:border-accent font-semibold",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
-          "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
-        secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
+          "border border-input bg-background shadow-sm hover:bg-accent hover:text-white hover:border-accent",
+        secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-accent hover:text-white",
+        ghost: "hover:bg-accent hover:text-white",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {

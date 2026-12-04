@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { images, services } from "@/lib/orbit";
 import { ScrollHero } from "@/components/orbit/scroll-hero";
 import { Reveal, ServiceScrollSection } from "@/components/orbit/motion";
@@ -9,20 +9,20 @@ import { usePageHead } from "@/lib/usePageHead";
 const HERO_IMAGES = [
   { src: images.children, alt: "Children's eye care examination" },
   {
-    src: "https://images.pexels.com/photos/12257633/pexels-photo-12257633.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/12257633/pexels-photo-12257633.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Retinal scan and diagnostic imaging",
   },
   {
-    src: "https://images.pexels.com/photos/6749740/pexels-photo-6749740.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/6749740/pexels-photo-6749740.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Eye examination in progress",
   },
   { src: images.examination, alt: "Comprehensive clinical eye examination" },
   {
-    src: "https://images.pexels.com/photos/5201882/pexels-photo-5201882.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5201882/pexels-photo-5201882.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Slit lamp eye examination",
   },
   {
-    src: "https://images.pexels.com/photos/5752260/pexels-photo-5752260.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5752260/pexels-photo-5752260.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Ophthalmic diagnostic equipment",
   },
   { src: images.retina, alt: "Retinal care and diagnostic assessment" },

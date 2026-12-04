@@ -1,7 +1,6 @@
 import { images } from "@/lib/orbit";
 import { WhyOrbit, SpecialistGrid, Journey } from "@/components/orbit/site";
 import { ScrollHero } from "@/components/orbit/scroll-hero";
-import { EyeExplorer3D } from "@/components/orbit/eye-explorer";
 import { useI18n } from "@/lib/i18n";
 import { usePageHead } from "@/lib/usePageHead";
 
@@ -11,11 +10,11 @@ const HERO_IMAGES = [
     alt: "Eye consultation at Orbit Eye Center",
   },
   {
-    src: "https://images.pexels.com/photos/5997992/pexels-photo-5997992.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5997992/pexels-photo-5997992.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Patient receiving specialist eye care",
   },
   {
-    src: "https://images.pexels.com/photos/5752263/pexels-photo-5752263.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5752263/pexels-photo-5752263.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Eye clinic consultation",
   },
   {
@@ -23,15 +22,15 @@ const HERO_IMAGES = [
     alt: "Ophthalmologist examining a patient at Orbit Eye Center",
   },
   {
-    src: "https://images.pexels.com/photos/5752265/pexels-photo-5752265.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5752265/pexels-photo-5752265.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Clinical eye care conversation",
   },
   {
-    src: "https://images.pexels.com/photos/5965843/pexels-photo-5965843.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5965843/pexels-photo-5965843.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Eye care specialists collaborating",
   },
   {
-    src: "https://images.pexels.com/photos/34093133/pexels-photo-34093133.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/34093133/pexels-photo-34093133.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Focused vision care",
   },
 ];
@@ -46,7 +45,6 @@ export default function About() {
     <>
       <ScrollHero title={t.pages.about.title} images={HERO_IMAGES} variant={0} />
       <WhyOrbit />
-      <EyeExplorer3D />
       <section className="section soft-section">
         <div className="container">
           <div className="eyebrow">{t.pages.about.teamEyebrow}</div>

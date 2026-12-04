@@ -24,7 +24,7 @@ const HERO_IMAGES = [
   { src: images.optical, alt: "Vision and eyewear" },
   { src: images.consultation, alt: "A conversation about care" },
   {
-    src: "https://images.pexels.com/photos/5201882/pexels-photo-5201882.jpeg?auto=compress&cs=tinysrgb&w=600",
+    src: "https://images.pexels.com/photos/5201882/pexels-photo-5201882.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Diagnostic eye imaging",
   },
 ];
@@ -39,23 +39,25 @@ export default function Media() {
   return (
     <>
       <ScrollHero title={t.pages.media.title} images={HERO_IMAGES} variant={4} />
-      <section className="section">
-        <div className="container gallery-grid">
-          {gallery.map((item, index) => (
-            <Reveal key={item.title} variant="curtain" delay={(index % 3) * 85}>
-              <article>
-                <Button
-                  variant="ghost"
-                  className="gallery-frame h-auto w-full p-0 rounded-none block"
-                  onClick={() => setSelected(item)}
-                  aria-label={`View ${item.title} image`}
-                >
-                  <img src={item.image} alt={item.title} width="800" height="500" loading="lazy" />
-                </Button>
-                <h3>{item.title}</h3>
-              </article>
-            </Reveal>
-          ))}
+      <section className="section media-editorial-section">
+        <div className="container">
+          <div className="gallery-grid media-editorial-grid">
+            {gallery.map((item, index) => (
+              <Reveal key={item.title} variant="curtain" delay={(index % 3) * 85}>
+                <article className={`media-editorial-card media-editorial-card--${index}`}>
+                  <Button
+                    variant="ghost"
+                    className="gallery-frame h-auto w-full p-0 rounded-none block"
+                    onClick={() => setSelected(item)}
+                    aria-label={`View ${item.title} image`}
+                  >
+                    <img src={item.image} alt={item.title} width="800" height="500" loading="lazy" />
+                  </Button>
+                  <h3>{item.title}</h3>
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
       <Dialog

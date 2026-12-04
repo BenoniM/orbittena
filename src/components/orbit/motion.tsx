@@ -460,19 +460,41 @@ export function ServiceScrollSection({
     if (!stage || prefersReducedMotion()) return;
 
     let raf = 0;
-    const update = () => {
-      raf = 0;
+    let target = 0;
+    let current = 0;
+    let initialized = false;
+
+    const measureTarget = () => {
       const rect = stage.getBoundingClientRect();
       const scrollable = Math.max(1, rect.height - window.innerHeight);
-      const p = Math.min(1, Math.max(0, -rect.top / scrollable));
-      setProgress(p);
+      target = Math.min(1, Math.max(0, -rect.top / scrollable));
+    };
+
+    const tick = () => {
+      raf = 0;
+      const diff = target - current;
+      if (Math.abs(diff) < 0.0004) {
+        current = target;
+        setProgress(current);
+        return;
+      }
+      current += diff * 0.12;
+      setProgress(current);
+      raf = window.requestAnimationFrame(tick);
     };
 
     const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(update);
+      measureTarget();
+      if (!initialized) {
+        initialized = true;
+        current = target;
+        setProgress(current);
+        return;
+      }
+      if (!raf) raf = window.requestAnimationFrame(tick);
     };
 
-    update();
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
     return () => {
@@ -492,34 +514,16 @@ export function ServiceScrollSection({
       style={items.length > 6 ? { height: `${items.length * 95}vh` } : undefined}
     >
       <div className="service-sticky-viewport">
-        <div className="service-scroll-bg-stack" aria-hidden="true">
-          {items.map((item, index) => {
-            const bgOpacity =
-              index === 0 ? 1 : Math.min(1, Math.max(0, activeFloat - (index - 1)));
-            return (
-              <img
-                key={item.slug}
-                src={item.imageSrc}
-                alt=""
-                className="service-scroll-bg-img"
-                style={{ opacity: bgOpacity.toFixed(3), zIndex: index }}
-                loading="lazy"
-              />
-            );
-          })}
-          <div className="service-scroll-bg-scrim" />
-        </div>
-
         <div className="container service-scroll-grid">
           <div className="service-scroll-media-col">
             <div className="service-scroll-media-frame">
               {items.map((item, index) => {
                 const raw =
                   index === 0 ? 1 : Math.min(1, Math.max(0, activeFloat - (index - 1)));
-                // ease-out quad
-                const eased = 1 - Math.pow(1 - raw, 2);
-                // reveal from center: starts inset(50%) → inset(0%)
+                // smoothstep cubic easing for fluid clip reveal
+                const eased = raw * raw * (3 - 2 * raw);
                 const centerInset = index === 0 ? 0 : (1 - eased) * 50;
+                const scale = index === 0 ? 1 : 1.05 - eased * 0.05;
                 return (
                   <img
                     key={item.slug}
@@ -529,7 +533,8 @@ export function ServiceScrollSection({
                     style={{
                       clipPath:
                         index === 0 ? "inset(0%)" : `inset(${centerInset.toFixed(2)}%)`,
-                      opacity: index === 0 || raw > 0.01 ? 1 : 0,
+                      transform: `scale(${scale.toFixed(4)})`,
+                      opacity: index === 0 || raw > 0.005 ? 1 : 0,
                       zIndex: index + 1,
                     }}
                     loading="lazy"
@@ -544,8 +549,8 @@ export function ServiceScrollSection({
               const delta = index - activeFloat;
               const absDelta = Math.abs(delta);
               const isActive = absDelta < 0.5;
-              const opacity = Math.max(0, 1 - Math.max(0, absDelta - 0.45) * 2.2);
-              const yPct = delta * 62;
+              const opacity = Math.pow(Math.max(0, 1 - absDelta * 1.15), 1.6);
+              const yPct = delta * 46;
 
               return (
                 <div
@@ -575,13 +580,6 @@ export function ServiceScrollSection({
               );
             })}
           </div>
-        </div>
-
-        <div className="service-scroll-progress" aria-hidden="true">
-          <div
-            className="service-scroll-progress-bar"
-            style={{ transform: `scaleX(${progress.toFixed(4)})` }}
-          />
         </div>
       </div>
     </section>

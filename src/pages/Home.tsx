@@ -10,15 +10,12 @@ import {
 } from "@/components/orbit/site";
 import {
   Reveal,
-  CountUp,
   ParallaxBackground,
   HeroStripeTransition,
   IdeaScrollSection,
   PickPathScrollSection,
   ServiceScrollSection,
 } from "@/components/orbit/motion";
-import { EyeExplorer3D } from "@/components/orbit/eye-explorer";
-import { TryOnPromo } from "@/components/orbit/try-on-promo";
 import { useI18n } from "@/lib/i18n";
 import { usePageHead } from "@/lib/usePageHead";
 
@@ -29,14 +26,8 @@ const PATH_IMAGES = [
   "https://images.pexels.com/photos/5997992/pexels-photo-5997992.jpeg?auto=compress&cs=tinysrgb&w=1200",
 ];
 
-const FOCUS_EDITORIAL_IMAGES = {
-  topRight:
-    "https://images.pexels.com/photos/5752265/pexels-photo-5752265.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  anatomyLeft:
-    "https://images.pexels.com/photos/30438344/pexels-photo-30438344.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  tryOnRight:
-    "https://images.pexels.com/photos/5752315/pexels-photo-5752315.jpeg?auto=compress&cs=tinysrgb&w=1200",
-};
+const FOCUS_SPLIT_IMAGE =
+  "https://images.pexels.com/photos/5752315/pexels-photo-5752315.jpeg?auto=compress&cs=tinysrgb&w=1200";
 
 const SERVICE_SCROLL_IMAGES = [
   "https://images.pexels.com/photos/12257633/pexels-photo-12257633.jpeg",
@@ -49,6 +40,9 @@ const SERVICE_SCROLL_IMAGES = [
 
 export default function Home() {
   const { t } = useI18n();
+  const focusPart =
+    t.eyeModel.parts.find((part) => part.id === "focus") ??
+    t.eyeModel.parts[t.eyeModel.parts.length - 1];
   usePageHead(
     "Eye clinic in Addis Ababa — Shola Megenagna",
     "Orbit Eye Center in Shola Megenagna, Addis Ababa offers eye examinations, glasses, retina, glaucoma, cataract and children's eye care. Plan your specialist visit.",
@@ -106,38 +100,42 @@ export default function Home() {
         ideaTitle2={t.home.ideaTitle2}
         ideaTitle3={t.home.ideaTitle3}
       />
-      <section className="focus-editorial-band">
-        <div className="container">
-          <div className="focus-editorial-top">
-            <div className="focus-editorial-numbers">
-              <div className="eyebrow">{t.home.focusEyebrow}</div>
-            </div>
-            <div className="focus-editorial-top-right">
-              <Reveal variant="curtain" className="focus-editorial-photo focus-editorial-photo--top">
-                <ParallaxBackground
-                  src={FOCUS_EDITORIAL_IMAGES.topRight}
-                  alt={t.home.focusEyebrow}
-                  strength={32}
-                />
-              </Reveal>
-              <div className="number-columns focus-editorial-stats">
-                <Reveal variant="fade-up">
-                  <CountUp target={4} />
-                  <p>{t.home.statSpecialists}</p>
-                </Reveal>
-                <Reveal variant="fade-up" delay={120}>
-                  <CountUp target={1} />
-                  <p>{t.home.statFocus}</p>
-                </Reveal>
-              </div>
+      <section className="focus-split-band">
+        <div className="container reference-split">
+          <div className="reference-picture">
+            <div className="image-caption">{t.home.focusEyebrow}</div>
+            <Reveal variant="curtain" className="focus-split-media">
+              <ParallaxBackground
+                src={FOCUS_SPLIT_IMAGE}
+                alt={t.tryOn.homeTitle}
+                strength={28}
+              />
+            </Reveal>
+          </div>
+          <div className="reference-story">
+            <Reveal variant="clip-up">
+              <h3>
+                {focusPart.label}
+                <span> — {t.tryOn.homeTitle}</span>
+              </h3>
+            </Reveal>
+            <Reveal variant="fade-up" delay={90}>
+              <p>
+                <strong>{focusPart.role}:</strong> {focusPart.detail}
+              </p>
+              <p>
+                <strong>{t.tryOn.onDevice}:</strong> {t.tryOn.homeText}
+              </p>
+            </Reveal>
+            <div className="focus-split-actions">
+              <Link className="reference-cta" to="/try-on">
+                {t.tryOn.homeCta} <ArrowRight aria-hidden="true" />
+              </Link>
+              <Link className="text-link" to={`/services/${focusPart.serviceSlug}`}>
+                {t.eyeModel.exploreService} <ArrowRight aria-hidden="true" />
+              </Link>
             </div>
           </div>
-          <SectionBoundary>
-            <EyeExplorer3D editorial editorialImageSrc={FOCUS_EDITORIAL_IMAGES.anatomyLeft} />
-          </SectionBoundary>
-          <SectionBoundary>
-            <TryOnPromo editorial editorialImageSrc={FOCUS_EDITORIAL_IMAGES.tryOnRight} />
-          </SectionBoundary>
         </div>
       </section>
       <SectionBoundary>
@@ -152,29 +150,6 @@ export default function Home() {
       </SectionBoundary>
       <SectionBoundary>
         <section>
-          <Reveal variant="rule">
-            <div className="editorial-title">
-              <Reveal variant="clip-up">
-                <h2>{t.home.eyeCareTitle}</h2>
-              </Reveal>
-              <div className="eyebrow">{t.home.ourServices}</div>
-            </div>
-          </Reveal>
-          <div className="container">
-            <div className="toolkit-intro">
-              <Reveal variant="clip-up">
-                <h2>
-                  {t.home.toolkitTitle1}
-                  <br />
-                  {t.home.toolkitTitle2}
-                </h2>
-              </Reveal>
-              <Reveal variant="fade-up" delay={110}>
-                <p>{t.home.toolkitText}</p>
-                <p className="parenthetical">{t.home.toolkitTag}</p>
-              </Reveal>
-            </div>
-          </div>
           <ServiceScrollSection
             learnMoreLabel={t.common.learnMore}
             items={services.slice(0, 6).map((service, index) => {
@@ -187,14 +162,9 @@ export default function Home() {
               };
             })}
           />
-          <div className="container">
-            <Link className="text-link mt-8 mb-12" to="/services">
-              {t.home.exploreAll} <ArrowRight />
-            </Link>
-          </div>
         </section>
       </SectionBoundary>
-      <Journey />
+      <Journey showEyebrow={false} />
       <section className="image-callout">
         <ParallaxBackground src={background.url} alt="" strength={44} />
         <div className="reference-tint" />
