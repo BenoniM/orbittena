@@ -47,7 +47,6 @@ export default function About() {
       <WhyOrbit />
       <section className="section soft-section">
         <div className="container">
-          <div className="eyebrow">{t.pages.about.teamEyebrow}</div>
           <h2 className="mb-10">{t.pages.about.teamTitle}</h2>
           <SpecialistGrid />
         </div>

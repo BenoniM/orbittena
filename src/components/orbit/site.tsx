@@ -531,7 +531,6 @@ export function PageIntro({
           <div className="breadcrumb">
             <Link to="/">{t.nav.home}</Link> / {eyebrow}
           </div>
-          <div className="eyebrow">{eyebrow}</div>
           <h1>{title}</h1>
         </div>
       </div>
@@ -682,7 +681,7 @@ export function FAQList({
   );
 }
 const stepImages = [images.consultation, images.optical, images.examination, images.retina];
-export function Journey({ showEyebrow = true }: { showEyebrow?: boolean } = {}) {
+export function Journey() {
   const [active, setActive] = useState<number | null>(0);
   const { t } = useI18n();
   return (
@@ -692,7 +691,6 @@ export function Journey({ showEyebrow = true }: { showEyebrow?: boolean } = {}) 
           <Reveal variant="clip-up">
             <h2>{t.journey.title}</h2>
           </Reveal>
-          {showEyebrow && <div className="eyebrow">{t.journey.eyebrow}</div>}
         </div>
       </Reveal>
       <div className="container">
@@ -728,7 +726,6 @@ export function Journey({ showEyebrow = true }: { showEyebrow?: boolean } = {}) 
                       loading="lazy"
                     />
                     <div>
-                      <div className="eyebrow">{step.caption}</div>
                       <p>{step.text}</p>
                     </div>
                   </div>
@@ -798,7 +795,6 @@ export function ContactDetails() {
   const { t } = useI18n();
   return (
     <div>
-      <div className="eyebrow">{t.common.visitOrbit}</div>
       <h2>{t.common.hereForHealth}</h2>
       <div className="value-row mt-8">
         <MapPin />

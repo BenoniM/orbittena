@@ -1,4 +1,4 @@
-﻿import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { images, services } from "@/lib/orbit";
 import { ScrollHero } from "@/components/orbit/scroll-hero";
 import { Reveal, ServiceScrollSection } from "@/components/orbit/motion";
@@ -57,7 +57,6 @@ export default function ServicesIndex() {
             <Reveal variant="clip-up">
               <h2>{t.home.eyeCareTitle}</h2>
             </Reveal>
-            <div className="eyebrow">{t.home.ourServices}</div>
           </div>
         </Reveal>
         <ServiceScrollSection

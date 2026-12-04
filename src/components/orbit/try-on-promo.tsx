@@ -39,7 +39,6 @@ export function TryOnPromo({
 
   const copy = (
     <Reveal variant="fade-up" delay={100} className="try-on-promo-copy">
-      {!editorial && <div className="eyebrow">{t.tryOn.homeEyebrow}</div>}
       <h2>{t.tryOn.homeTitle}</h2>
       <p>{t.tryOn.homeText}</p>
       <Link className="reference-cta" to="/try-on">

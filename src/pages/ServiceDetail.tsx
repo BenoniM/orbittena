@@ -1,8 +1,7 @@
 import { Link, useParams, Navigate } from "react-router-dom";
 import { services, specialists } from "@/lib/orbit";
-import { PageIntro, AppointmentButton } from "@/components/orbit/site";
+import { AppointmentButton } from "@/components/orbit/site";
 import { Reveal } from "@/components/orbit/motion";
-import { EyeCareIllustration, getServiceIllustration } from "@/components/orbit/illustrations";
 import { TryOnPromo } from "@/components/orbit/try-on-promo";
 import { useI18n } from "@/lib/i18n";
 import { usePageHead } from "@/lib/usePageHead";
@@ -29,14 +28,17 @@ export default function ServiceDetail() {
 
   return (
     <>
-      <PageIntro
-        variant="editorial"
-        eyebrow={t.pages.services.eyebrow}
-        title={serviceName}
-        description={serviceDesc}
-        image={service.image}
-        imageAlt={`${serviceName} imagery from Orbit's original website`}
-      />
+      <section className="service-detail-hero">
+        <div className="container">
+          <Reveal variant="clip-up">
+            <h1 className="service-detail-hero-title">{serviceName}</h1>
+          </Reveal>
+          <div className="service-detail-hero-bottom">
+            <span className="service-detail-hero-kicker">{t.pages.services.eyebrow}</span>
+            <p className="service-detail-hero-desc">{serviceDesc}</p>
+          </div>
+        </div>
+      </section>
       <section className="section">
         <div className="container detail-layout">
           <Reveal variant="fade-up">
@@ -62,12 +64,8 @@ export default function ServiceDetail() {
                 height="650"
               />
             </Reveal>
-            <Reveal variant="fade-up" delay={70} className="mt-6">
-              <EyeCareIllustration kind={getServiceIllustration(service.slug)} caption={serviceName} />
-            </Reveal>
             {team.length > 0 && (
               <Reveal variant="fade-up" delay={100} className="mt-8">
-                <div className="eyebrow">Relevant specialists</div>
                 {team.map((person) => (
                   <Link
                     key={person.slug}
@@ -80,10 +78,6 @@ export default function ServiceDetail() {
                 ))}
               </Reveal>
             )}
-            <div className="notice mt-8">
-              Your preferred appointment date requires confirmation. Discuss preparation and fees
-              with the clinic before your visit.
-            </div>
           </div>
         </div>
       </section>
@@ -91,7 +85,6 @@ export default function ServiceDetail() {
       <section className="section soft-section">
         <div className="container">
           <Reveal variant="clip-up">
-            <div className="eyebrow">{t.common.exploreOptions}</div>
             <h2>{t.common.relatedCare}</h2>
           </Reveal>
           <div className="service-list mt-8">

@@ -164,7 +164,7 @@ export default function Home() {
           />
         </section>
       </SectionBoundary>
-      <Journey showEyebrow={false} />
+      <Journey />
       <section className="image-callout">
         <ParallaxBackground src={background.url} alt="" strength={44} />
         <div className="reference-tint" />
@@ -192,7 +192,6 @@ export default function Home() {
               <Reveal variant="clip-up">
                 <h2>{t.home.meetSpecialists}</h2>
               </Reveal>
-              <div className="eyebrow">{t.home.yourGuides}</div>
             </div>
           </Reveal>
           <div className="container">

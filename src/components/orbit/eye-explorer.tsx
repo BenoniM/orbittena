@@ -316,7 +316,6 @@ export function EyeExplorer3D({
     <Reveal variant="fade-up" delay={100} className="eye-explorer-info">
       {!editorial && (
         <>
-          <div className="eyebrow">{t.eyeModel.eyebrow}</div>
           <h2>{t.eyeModel.title}</h2>
           <p className="eye-explorer-subtitle">{t.eyeModel.subtitle}</p>
         </>
