@@ -23,7 +23,7 @@ const PATH_IMAGES = [
   "https://images.pexels.com/photos/5752263/pexels-photo-5752263.jpeg?auto=compress&cs=tinysrgb&w=1200",
   "https://images.pexels.com/photos/5996704/pexels-photo-5996704.jpeg?auto=compress&cs=tinysrgb&w=1200",
   "https://images.pexels.com/photos/5965843/pexels-photo-5965843.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/5997992/pexels-photo-5997992.jpeg?auto=compress&cs=tinysrgb&w=1200",
+  "https://images.pexels.com/photos/15063360/pexels-photo-15063360.jpeg",
 ];
 
 const FOCUS_SPLIT_IMAGE =
