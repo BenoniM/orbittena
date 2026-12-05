@@ -1,7 +1,7 @@
-﻿import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { images, clinic } from "@/lib/orbit";
 import background from "@/assets/architectural-hero.webp.asset.json";
-import { AppointmentButton } from "@/components/orbit/site";
+import { AppointmentButton, SectionHeader } from "@/components/orbit/site";
 import { ScrollHero } from "@/components/orbit/scroll-hero";
 import { Reveal } from "@/components/orbit/motion";
 import { useI18n } from "@/lib/i18n";
@@ -49,17 +49,12 @@ export default function Contact() {
       <ScrollHero title={t.pages.contact.title} images={HERO_IMAGES} variant={5} />
       <section className="section faq-section">
         <div className="container">
-          <Reveal variant="clip-up" className="faq-header">
-            <h2>{t.common.hereForHealth}</h2>
+          <Reveal variant="clip-up">
+            <SectionHeader title={t.common.hereForHealth} />
           </Reveal>
           <div className="faq-grid">
             <Reveal variant="fade-up" className="faq-meta">
-              <div className="faq-category-label">
-                <span className="faq-bracket" aria-hidden="true">
-                  [-]
-                </span>
-                <span>{t.common.visitOrbit}</span>
-              </div>
+              <h3 className="contact-plan-title">{t.common.visitOrbit}</h3>
               <div className="faq-list contact-rows">
                 <div className="approach-row">
                   <span>{clinic.address}</span>
@@ -93,12 +88,6 @@ export default function Contact() {
               </a>
             </Reveal>
             <Reveal variant="fade-up" delay={100} className="contact-plan-col">
-              <div className="faq-category-label">
-                <span className="faq-bracket" aria-hidden="true">
-                  [+]
-                </span>
-                <span>{t.pages.contact.planTitle}</span>
-              </div>
               <h3 className="contact-plan-title">{t.pages.contact.planTitle}</h3>
               <p className="approach-lead">{t.pages.contact.planText}</p>
               <div>

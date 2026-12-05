@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import type { FaceLandmarker } from "@mediapipe/tasks-vision";
 import { Button } from "@/components/ui/button";
+import { SectionHeader } from "@/components/orbit/site";
 import { GlassesFrame } from "@/components/orbit/glasses-frames";
 import {
   FRAME_COLORS,
@@ -345,18 +346,10 @@ export function VirtualTryOn() {
 
   return (
     <div className="try-on-editorial">
-      <div className="faq-header">
-        <h2>{copy.eyebrow}</h2>
-      </div>
+      <SectionHeader title={copy.title} description={copy.description} />
 
       <div className="try-on-tool">
         <div className="try-on-top-meta">
-          <div className="faq-category-label">
-            <span className="faq-bracket" aria-hidden="true">
-              [-]
-            </span>
-            <span>{copy.customize}</span>
-          </div>
           <span className="try-on-shape-heading">{copy.shapeLabel}</span>
         </div>
 

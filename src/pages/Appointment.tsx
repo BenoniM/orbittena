@@ -1,4 +1,4 @@
-﻿import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   images,
@@ -7,7 +7,7 @@ import {
   validateAppointment,
   type AppointmentInput,
 } from "@/lib/orbit";
-import { ContactDetails } from "@/components/orbit/site";
+import { ContactDetails, SectionHeader } from "@/components/orbit/site";
 import { ScrollHero } from "@/components/orbit/scroll-hero";
 import { Reveal } from "@/components/orbit/motion";
 import { useI18n } from "@/lib/i18n";
@@ -85,9 +85,14 @@ export default function Appointment() {
     <>
       <ScrollHero title={t.pages.appointment.title} images={HERO_IMAGES} variant={6} />
       <section className="section">
-        <div className="container detail-layout">
-          <Reveal variant="fade-up">
-            <div className="notice mb-8">{t.pages.appointment.notice}</div>
+        <div className="container">
+          <SectionHeader
+            title={t.pages.appointment.title}
+            description={t.pages.appointment.description}
+          />
+          <div className="detail-layout">
+            <Reveal variant="fade-up">
+              <div className="notice mb-8">{t.pages.appointment.notice}</div>
             <form onSubmit={submit} noValidate ref={formRef}>
               <div className="form-grid">
                 <div className="form-field form-full">
@@ -210,9 +215,10 @@ export default function Appointment() {
               )}
             </form>
           </Reveal>
-          <Reveal variant="fade-up" delay={120}>
-            <ContactDetails />
-          </Reveal>
+            <Reveal variant="fade-up" delay={120}>
+              <ContactDetails />
+            </Reveal>
+          </div>
         </div>
       </section>
     </>

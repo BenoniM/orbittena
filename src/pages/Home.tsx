@@ -7,6 +7,7 @@ import {
   Journey,
   FAQList,
   SectionBoundary,
+  SectionHeader,
 } from "@/components/orbit/site";
 import {
   Reveal,
@@ -103,7 +104,6 @@ export default function Home() {
       <section className="focus-split-band">
         <div className="container reference-split">
           <div className="reference-picture">
-            <div className="image-caption">{t.home.focusEyebrow}</div>
             <Reveal variant="curtain" className="focus-split-media">
               <ParallaxBackground
                 src={FOCUS_SPLIT_IMAGE}
@@ -114,10 +114,15 @@ export default function Home() {
           </div>
           <div className="reference-story">
             <Reveal variant="clip-up">
-              <h3>
-                {focusPart.label}
-                <span> — {t.tryOn.homeTitle}</span>
-              </h3>
+              <SectionHeader
+                title={
+                  <>
+                    {focusPart.label}
+                    <span> — {t.tryOn.homeTitle}</span>
+                  </>
+                }
+                className="mb-4"
+              />
             </Reveal>
             <Reveal variant="fade-up" delay={90}>
               <p>
@@ -149,32 +154,36 @@ export default function Home() {
         />
       </SectionBoundary>
       <SectionBoundary>
-        <section>
-          <ServiceScrollSection
-            learnMoreLabel={t.common.learnMore}
-            items={services.slice(0, 6).map((service, index) => {
-              const copy = t.servicesText[service.slug];
-              return {
-                slug: service.slug,
-                name: copy?.name ?? service.name,
-                description: copy?.description ?? service.description,
-                imageSrc: SERVICE_SCROLL_IMAGES[index % SERVICE_SCROLL_IMAGES.length] ?? service.image,
-              };
-            })}
-          />
-        </section>
+        <ServiceScrollSection
+          title={t.home.eyeCareTitle}
+          learnMoreLabel={t.common.learnMore}
+          items={services.slice(0, 6).map((service, index) => {
+            const copy = t.servicesText[service.slug];
+            return {
+              slug: service.slug,
+              name: copy?.name ?? service.name,
+              description: copy?.description ?? service.description,
+              imageSrc: SERVICE_SCROLL_IMAGES[index % SERVICE_SCROLL_IMAGES.length] ?? service.image,
+            };
+          })}
+        />
       </SectionBoundary>
-      <Journey />
+      <Journey soft />
       <section className="image-callout">
         <ParallaxBackground src={background.url} alt="" strength={44} />
         <div className="reference-tint" />
         <div className="container">
           <Reveal variant="clip-up">
-            <h2>
-              {t.home.callout1}
-              <br />
-              {t.home.callout2}
-            </h2>
+            <SectionHeader
+              title={
+                <>
+                  {t.home.callout1}
+                  <br />
+                  {t.home.callout2}
+                </>
+              }
+              className="mb-0"
+            />
           </Reveal>
           <Reveal variant="fade-up" delay={100}>
             <p>{t.home.calloutSub}</p>
@@ -186,17 +195,13 @@ export default function Home() {
         <div className="stripe-transition" />
       </section>
       <SectionBoundary>
-        <section>
-          <Reveal variant="rule">
-            <div className="editorial-title">
-              <Reveal variant="clip-up">
-                <h2>{t.home.meetSpecialists}</h2>
-              </Reveal>
-            </div>
-          </Reveal>
+        <section className="section">
           <div className="container">
+            <Reveal variant="clip-up">
+              <SectionHeader title={t.home.meetSpecialists} />
+            </Reveal>
             <SpecialistGrid />
-            <Link className="text-link mt-8 mb-12" to="/specialists">
+            <Link className="text-link mt-10" to="/specialists">
               {t.home.meetTeam} <ArrowRight />
             </Link>
           </div>
@@ -204,14 +209,11 @@ export default function Home() {
       </SectionBoundary>
       <section className="section soft-section faq-section">
         <div className="container">
-          <Reveal variant="clip-up" className="faq-header">
-            <h2>
-              {t.home.faqTitle1} {t.home.faqTitle2}
-            </h2>
+          <Reveal variant="clip-up">
+            <SectionHeader title={`${t.home.faqTitle1} ${t.home.faqTitle2}`} />
           </Reveal>
           <Reveal variant="fade-up" delay={100}>
             <FAQList
-              category={t.home.beforeVisit}
               action={
                 <Link className="text-link" to="/faq">
                   {t.home.allFaqs} <ArrowRight />

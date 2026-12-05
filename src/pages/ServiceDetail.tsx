@@ -1,6 +1,6 @@
 import { Link, useParams, Navigate } from "react-router-dom";
 import { services, specialists } from "@/lib/orbit";
-import { AppointmentButton } from "@/components/orbit/site";
+import { AppointmentButton, SectionHeader } from "@/components/orbit/site";
 import { Reveal } from "@/components/orbit/motion";
 import { TryOnPromo } from "@/components/orbit/try-on-promo";
 import { useI18n } from "@/lib/i18n";
@@ -33,10 +33,7 @@ export default function ServiceDetail() {
           <Reveal variant="clip-up">
             <h1 className="service-detail-hero-title">{serviceName}</h1>
           </Reveal>
-          <div className="service-detail-hero-bottom">
-            <span className="service-detail-hero-kicker">{t.pages.services.eyebrow}</span>
-            <p className="service-detail-hero-desc">{serviceDesc}</p>
-          </div>
+          <p className="service-detail-hero-desc mt-8">{serviceDesc}</p>
         </div>
       </section>
       <section className="section">
@@ -52,7 +49,9 @@ export default function ServiceDetail() {
             </p>
             <h2>What to expect</h2>
             <p>{service.expect}</p>
-            <AppointmentButton service={service.slug} large />
+            <div className="mt-4">
+              <AppointmentButton service={service.slug} large />
+            </div>
           </Reveal>
           <div>
             <Reveal variant="curtain">
@@ -65,7 +64,8 @@ export default function ServiceDetail() {
               />
             </Reveal>
             {team.length > 0 && (
-              <Reveal variant="fade-up" delay={100} className="mt-8">
+              <Reveal variant="fade-up" delay={100} className="detail-team-links">
+                <h3 className="contact-plan-title mb-1">{t.nav.specialists}</h3>
                 {team.map((person) => (
                   <Link
                     key={person.slug}
@@ -82,12 +82,12 @@ export default function ServiceDetail() {
         </div>
       </section>
       {service.slug === "prescription-glasses" ? <TryOnPromo /> : null}
-      <section className="section soft-section">
+      <section className={service.slug === "prescription-glasses" ? "section" : "section soft-section"}>
         <div className="container">
           <Reveal variant="clip-up">
-            <h2>{t.common.relatedCare}</h2>
+            <SectionHeader title={t.common.relatedCare} />
           </Reveal>
-          <div className="service-list mt-8">
+          <div className="service-list">
             {services
               .filter((item) => item.slug !== service.slug && item.category === service.category)
               .slice(0, 4)
@@ -107,7 +107,7 @@ export default function ServiceDetail() {
                 </Reveal>
               ))}
           </div>
-          <Link className="text-link mt-5" to="/services">
+          <Link className="text-link mt-8" to="/services">
             {t.common.allServices} <ArrowUpRight />
           </Link>
         </div>

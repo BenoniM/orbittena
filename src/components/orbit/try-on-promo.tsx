@@ -3,6 +3,7 @@ import { ArrowRight, Camera, Sparkles } from "lucide-react";
 import { HeroImage } from "@/components/orbit/hero-image";
 import { GlassesFrame } from "@/components/orbit/glasses-frames";
 import { Reveal, ParallaxBackground } from "@/components/orbit/motion";
+import { SectionHeader } from "@/components/orbit/site";
 import { images } from "@/lib/orbit";
 import { useI18n } from "@/lib/i18n";
 
@@ -62,17 +63,11 @@ export function TryOnPromo({
   return (
     <section className="section soft-section faq-section try-on-promo-editorial">
       <div className="container">
-        <Reveal variant="clip-up" className="faq-header">
-          <h2>{t.tryOn.homeTitle}</h2>
+        <Reveal variant="clip-up">
+          <SectionHeader title={t.tryOn.homeTitle} />
         </Reveal>
         <div className="faq-grid">
           <Reveal variant="fade-up" className="faq-meta">
-            <div className="faq-category-label">
-              <span className="faq-bracket" aria-hidden="true">
-                [-]
-              </span>
-              <span>{t.tryOn.homeEyebrow}</span>
-            </div>
             <p className="approach-lead">{t.tryOn.homeText}</p>
             <div className="faq-list contact-rows">
               <div className="approach-row">

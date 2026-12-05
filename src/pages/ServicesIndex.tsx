@@ -1,7 +1,6 @@
-import { Link } from "react-router-dom";
 import { images, services } from "@/lib/orbit";
 import { ScrollHero } from "@/components/orbit/scroll-hero";
-import { Reveal, ServiceScrollSection } from "@/components/orbit/motion";
+import { ServiceScrollSection } from "@/components/orbit/motion";
 import { TryOnPromo } from "@/components/orbit/try-on-promo";
 import { useI18n } from "@/lib/i18n";
 import { usePageHead } from "@/lib/usePageHead";
@@ -51,30 +50,22 @@ export default function ServicesIndex() {
     <>
       <ScrollHero title={t.pages.services.title} images={HERO_IMAGES} variant={1} />
       <TryOnPromo />
-      <section>
-        <Reveal variant="rule">
-          <div className="editorial-title">
-            <Reveal variant="clip-up">
-              <h2>{t.home.eyeCareTitle}</h2>
-            </Reveal>
-          </div>
-        </Reveal>
-        <ServiceScrollSection
-          learnMoreLabel={t.common.learnMore}
-          items={services.map((service, index) => {
-            const copy = t.servicesText[service.slug];
-            return {
-              slug: service.slug,
-              name: copy?.name ?? service.name,
-              description: copy?.description ?? service.description,
-              imageSrc: SERVICE_SCROLL_IMAGES[index % SERVICE_SCROLL_IMAGES.length] ?? service.image,
-            };
-          })}
-        />
-        <div className="container py-10">
-          <p className="notice">{t.pages.services.notice}</p>
-        </div>
-      </section>
+      <ServiceScrollSection
+        title={t.home.eyeCareTitle}
+        learnMoreLabel={t.common.learnMore}
+        items={services.map((service, index) => {
+          const copy = t.servicesText[service.slug];
+          return {
+            slug: service.slug,
+            name: copy?.name ?? service.name,
+            description: copy?.description ?? service.description,
+            imageSrc: SERVICE_SCROLL_IMAGES[index % SERVICE_SCROLL_IMAGES.length] ?? service.image,
+          };
+        })}
+      />
+      <div className="container py-14">
+        <p className="notice">{t.pages.services.notice}</p>
+      </div>
     </>
   );
 }

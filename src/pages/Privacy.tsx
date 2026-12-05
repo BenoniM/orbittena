@@ -21,19 +21,19 @@ export default function Privacy() {
       <section className="section">
         <div className="container max-w-3xl">
           <h2>Appointment details</h2>
-          <p className="mt-5 mb-8">
+          <p className="mt-4 mb-10">
             The appointment form keeps entered values only in the current page's memory. With no
             connected booking service, this website does not send or save those values. They are not
             placed in browser storage or page addresses.
           </p>
           <h2>Contact and external links</h2>
-          <p className="mt-5 mb-8">
+          <p className="mt-4 mb-10">
             Email opens your chosen email application. Google Maps is an external service with its
             own privacy practices. Please avoid sending detailed medical information by ordinary
             email.
           </p>
           <h2>Before online requests are enabled</h2>
-          <p className="mt-5">
+          <p className="mt-4">
             The clinic must approve its privacy policy, the recipient of requests, retention
             arrangements, and how patients can make privacy enquiries.
           </p>

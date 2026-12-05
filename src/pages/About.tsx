@@ -1,5 +1,5 @@
 import { images } from "@/lib/orbit";
-import { WhyOrbit, SpecialistGrid, Journey } from "@/components/orbit/site";
+import { WhyOrbit, SpecialistGrid, Journey, SectionHeader } from "@/components/orbit/site";
 import { ScrollHero } from "@/components/orbit/scroll-hero";
 import { useI18n } from "@/lib/i18n";
 import { usePageHead } from "@/lib/usePageHead";
@@ -47,7 +47,7 @@ export default function About() {
       <WhyOrbit />
       <section className="section soft-section">
         <div className="container">
-          <h2 className="mb-10">{t.pages.about.teamTitle}</h2>
+          <SectionHeader title={t.pages.about.teamTitle} />
           <SpecialistGrid />
         </div>
       </section>

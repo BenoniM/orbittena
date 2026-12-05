@@ -1,5 +1,5 @@
-﻿import { images, specialists } from "@/lib/orbit";
-import { SpecialistGrid } from "@/components/orbit/site";
+import { images, specialists } from "@/lib/orbit";
+import { SpecialistGrid, SectionHeader } from "@/components/orbit/site";
 import { ScrollHero } from "@/components/orbit/scroll-hero";
 import { useI18n } from "@/lib/i18n";
 import { usePageHead } from "@/lib/usePageHead";
@@ -50,6 +50,10 @@ export default function SpecialistsIndex() {
       <ScrollHero title={t.pages.specialists.title} images={HERO_IMAGES} variant={3} />
       <section className="section">
         <div className="container">
+          <SectionHeader
+            title={t.pages.about.teamTitle}
+            description={t.pages.specialists.description}
+          />
           <SpecialistGrid />
         </div>
       </section>

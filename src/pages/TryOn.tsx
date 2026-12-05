@@ -1,5 +1,6 @@
-﻿import { Camera, Lightbulb, ScanFace } from "lucide-react";
+import { Camera, Lightbulb, ScanFace } from "lucide-react";
 import { VirtualTryOn } from "@/components/orbit/virtual-try-on";
+import { SectionHeader } from "@/components/orbit/site";
 import { ScrollHero } from "@/components/orbit/scroll-hero";
 import { Reveal } from "@/components/orbit/motion";
 import { images } from "@/lib/orbit";
@@ -53,12 +54,7 @@ export default function TryOnPage() {
           <VirtualTryOn />
           <div className="try-on-tips">
             <Reveal variant="clip-up">
-              <div className="faq-category-label mb-8">
-                <span className="faq-bracket" aria-hidden="true">
-                  [-]
-                </span>
-                <span>{t.tryOn.tipsTitle}</span>
-              </div>
+              <SectionHeader title={t.tryOn.tipsTitle} />
             </Reveal>
             <div className="try-on-tips-grid">
               {t.tryOn.tips.map((tip, index) => {

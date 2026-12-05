@@ -386,12 +386,17 @@ export function Footer() {
         </div>
         <div className="container contact-band-center">
           <Reveal variant="clip-up">
-            <div className="contact-band-eyebrow">{t.footer.nextStep}</div>
-            <h2>
-              {t.footer.ready1}
-              <br />
-              {t.footer.ready2}
-            </h2>
+            <SectionHeader
+              align="center"
+              title={
+                <>
+                  {t.footer.ready1}
+                  <br />
+                  {t.footer.ready2}
+                </>
+              }
+              className="mb-0"
+            />
           </Reveal>
           <Reveal variant="fade-up" delay={100}>
             <p>
@@ -489,6 +494,26 @@ export function Footer() {
         </div>
       </footer>
     </>
+  );
+}
+export function SectionHeader({
+  title,
+  description,
+  align = "left",
+  className = "",
+}: {
+  title: ReactNode;
+  description?: ReactNode;
+  align?: "left" | "center";
+  className?: string;
+}) {
+  return (
+    <div
+      className={`section-header ${align === "center" ? "section-header--center" : ""} ${className}`.trim()}
+    >
+      <h2>{title}</h2>
+      {description ? <p className="section-header-desc">{description}</p> : null}
+    </div>
   );
 }
 export function PageIntro({
@@ -617,14 +642,11 @@ export function SpecialistGrid() {
   );
 }
 export function FAQList({
-  category,
   action,
 }: {
-  category?: string;
   action?: ReactNode;
 } = {}) {
   const { t } = useI18n();
-  const [groupOpen, setGroupOpen] = useState(true);
   const [openItems, setOpenItems] = useState<Record<string, boolean>>({});
   const list = t.faqsText.length ? t.faqsText : faqs;
   const toggleItem = (question: string) => {
@@ -633,67 +655,46 @@ export function FAQList({
   return (
     <div className="faq-grid">
       <div className="faq-meta">
-        {category && (
-          <button
-            type="button"
-            className="faq-category-toggle"
-            aria-expanded={groupOpen}
-            onClick={() => setGroupOpen((prev) => !prev)}
-          >
-            <span className="faq-bracket" aria-hidden="true">
-              [{groupOpen ? "-" : "+"}]
-            </span>
-            <span>{category}</span>
-          </button>
-        )}
         {action && <div className="faq-meta-action">{action}</div>}
       </div>
-      <div className={`faq-group-panel ${groupOpen ? "is-open" : ""}`} aria-hidden={!groupOpen}>
-        <div className="faq-group-panel-inner">
-          <div className="faq-list">
-            {list.map(([question, answer]) => {
-              const isOpen = !!openItems[question];
-              return (
-                <div key={question} className={`faq-item ${isOpen ? "is-open" : ""}`}>
-                  <button
-                    type="button"
-                    className="faq-trigger"
-                    aria-expanded={isOpen}
-                    onClick={() => toggleItem(question)}
-                  >
-                    <span>{question}</span>
-                    <span className="faq-toggle" aria-hidden="true">
-                      [{isOpen ? "-" : "+"}]
-                    </span>
-                  </button>
-                  <div className={`faq-panel ${isOpen ? "is-open" : ""}`} aria-hidden={!isOpen}>
-                    <div className="faq-panel-inner">
-                      <p>{answer}</p>
-                    </div>
-                  </div>
+      <div className="faq-list">
+        {list.map(([question, answer]) => {
+          const isOpen = !!openItems[question];
+          return (
+            <div key={question} className={`faq-item ${isOpen ? "is-open" : ""}`}>
+              <button
+                type="button"
+                className="faq-trigger"
+                aria-expanded={isOpen}
+                onClick={() => toggleItem(question)}
+              >
+                <span>{question}</span>
+                <span className="faq-toggle" aria-hidden="true">
+                  [{isOpen ? "-" : "+"}]
+                </span>
+              </button>
+              <div className={`faq-panel ${isOpen ? "is-open" : ""}`} aria-hidden={!isOpen}>
+                <div className="faq-panel-inner">
+                  <p>{answer}</p>
                 </div>
-              );
-            })}
-          </div>
-        </div>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
 }
 const stepImages = [images.consultation, images.optical, images.examination, images.retina];
-export function Journey() {
+export function Journey({ soft = false }: { soft?: boolean } = {}) {
   const [active, setActive] = useState<number | null>(0);
   const { t } = useI18n();
   return (
-    <section className="reference-process">
-      <Reveal variant="rule">
-        <div className="editorial-title">
-          <Reveal variant="clip-up">
-            <h2>{t.journey.title}</h2>
-          </Reveal>
-        </div>
-      </Reveal>
+    <section className={`reference-process ${soft ? "soft-section" : ""}`.trim()}>
       <div className="container">
+        <Reveal variant="clip-up">
+          <SectionHeader title={t.journey.title} />
+        </Reveal>
         {t.journey.steps.map((step, index) => {
           const isOpen = active === index;
           const image = stepImages[index % stepImages.length] ?? images.consultation;
@@ -743,48 +744,30 @@ export function Journey() {
 }
 export function WhyOrbit() {
   const { t } = useI18n();
-  const [groupOpen, setGroupOpen] = useState(true);
   return (
     <section className="section faq-section">
       <div className="container">
-        <Reveal variant="clip-up" className="faq-header">
-          <h2>
-            {t.common.seeEyes1} {t.common.seeEyes2}
-          </h2>
+        <Reveal variant="clip-up">
+          <SectionHeader title={`${t.common.seeEyes1} ${t.common.seeEyes2}`} />
         </Reveal>
         <Reveal variant="fade-up" delay={100}>
           <div className="faq-grid">
             <div className="faq-meta">
-              <button
-                type="button"
-                className="faq-category-toggle"
-                aria-expanded={groupOpen}
-                onClick={() => setGroupOpen((prev) => !prev)}
-              >
-                <span className="faq-bracket" aria-hidden="true">
-                  [{groupOpen ? "-" : "+"}]
-                </span>
-                <span>{t.common.ourApproach}</span>
-              </button>
               <p className="approach-lead">{t.common.approachText}</p>
               <Link className="text-link" to="/about">
                 {t.common.getToKnow} <ArrowUpRight />
               </Link>
             </div>
-            {groupOpen ? (
-              <div className="faq-list">
-                {t.common.values.map((value, index) => (
-                  <div key={value} className="approach-row">
-                    <span>{value}</span>
-                    <span className="faq-toggle" aria-hidden="true">
-                      [{String(index + 1).padStart(2, "0")}]
-                    </span>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="faq-list faq-list--collapsed" />
-            )}
+            <div className="faq-list">
+              {t.common.values.map((value, index) => (
+                <div key={value} className="approach-row">
+                  <span>{value}</span>
+                  <span className="faq-toggle" aria-hidden="true">
+                    [{String(index + 1).padStart(2, "0")}]
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         </Reveal>
       </div>
@@ -795,7 +778,7 @@ export function ContactDetails() {
   const { t } = useI18n();
   return (
     <div>
-      <h2>{t.common.hereForHealth}</h2>
+      <h3 className="contact-plan-title">{t.common.hereForHealth}</h3>
       <div className="value-row mt-8">
         <MapPin />
         <span>{clinic.address}</span>

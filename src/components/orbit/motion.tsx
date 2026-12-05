@@ -311,11 +311,11 @@ export function IdeaScrollSection({
         <div className="idea-bg-overlay" aria-hidden="true" />
         <div className="idea-story-layer">
           <div className="idea-story-content">
-            <h3>
+            <h2>
               {storyTitle1}
               <br />
               <span>{storyTitle2}</span>
-            </h3>
+            </h2>
             <p>{storyP1}</p>
             <p>{storyP2}</p>
             {cta}
@@ -389,7 +389,7 @@ export function PickPathScrollSection({
       <div className="path-sticky-viewport">
         {backgroundSrc ? <ParallaxBackground src={backgroundSrc} alt="" strength={28} /> : null}
         <div className="path-stage-title">
-          <h3>{title}</h3>
+          <h2>{title}</h2>
         </div>
         <div className="path-stage-cards">
           {paths.map((path, index) => {
@@ -446,9 +446,11 @@ export interface ServiceScrollItem {
 }
 
 export function ServiceScrollSection({
+  title,
   items,
   learnMoreLabel,
 }: {
+  title?: string;
   items: ServiceScrollItem[];
   learnMoreLabel: string;
 }) {
@@ -508,11 +510,19 @@ export function ServiceScrollSection({
   const activeFloat = progress * maxIndex;
 
   return (
-    <section
-      ref={stageRef}
-      className="service-scroll-stage"
-      style={items.length > 6 ? { height: `${items.length * 95}vh` } : undefined}
-    >
+    <div className={title ? "section pb-0" : undefined}>
+      {title && (
+        <div className="container">
+          <div className="section-header mb-4">
+            <h2>{title}</h2>
+          </div>
+        </div>
+      )}
+      <section
+        ref={stageRef}
+        className="service-scroll-stage"
+        style={items.length > 6 ? { height: `${items.length * 95}vh` } : undefined}
+      >
       <div className="service-sticky-viewport">
         <div className="container service-scroll-grid">
           <div className="service-scroll-media-col">
@@ -583,5 +593,6 @@ export function ServiceScrollSection({
         </div>
       </div>
     </section>
+    </div>
   );
 }

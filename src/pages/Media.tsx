@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { images } from "@/lib/orbit";
 import { ScrollHero } from "@/components/orbit/scroll-hero";
+import { SectionHeader } from "@/components/orbit/site";
 import { Reveal } from "@/components/orbit/motion";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -41,6 +42,10 @@ export default function Media() {
       <ScrollHero title={t.pages.media.title} images={HERO_IMAGES} variant={4} />
       <section className="section media-editorial-section">
         <div className="container">
+          <SectionHeader
+            title={t.pages.media.title}
+            description={t.pages.media.description}
+          />
           <div className="gallery-grid media-editorial-grid">
             {gallery.map((item, index) => (
               <Reveal key={item.title} variant="curtain" delay={(index % 3) * 85}>

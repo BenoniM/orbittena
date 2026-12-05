@@ -31,18 +31,20 @@ export default function SpecialistProfile() {
               website. Contact the clinic to confirm consultation availability.
             </p>
             <h2>Related services</h2>
-            {services
-              .filter((item) => person.services.includes(item.slug))
-              .map((item) => (
-                <Link
-                  className="text-link flex mb-4"
-                  key={item.slug}
-                  to={`/services/${item.slug}`}
-                >
-                  {item.name}
-                  <ArrowUpRight />
-                </Link>
-              ))}
+            <div className="flex flex-col items-start gap-2 mt-2">
+              {services
+                .filter((item) => person.services.includes(item.slug))
+                .map((item) => (
+                  <Link
+                    className="text-link flex"
+                    key={item.slug}
+                    to={`/services/${item.slug}`}
+                  >
+                    {item.name}
+                    <ArrowUpRight />
+                  </Link>
+                ))}
+            </div>
             <div className="mt-8">
               <AppointmentButton service={person.services[0] ?? "help"} large />
             </div>
