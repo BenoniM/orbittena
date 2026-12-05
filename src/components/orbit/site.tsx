@@ -476,7 +476,7 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>Â© {new Date().getFullYear()} Orbit Eye Center</span>
+          <span>&copy; {new Date().getFullYear()} Orbit Eye Center</span>
           <Button
             variant="ghost"
             onClick={() =>
