@@ -686,6 +686,7 @@ export function FAQList({
 const stepImages = [images.consultation, images.optical, images.examination, images.retina];
 function ProcessArrow({ isOpen }: { isOpen: boolean }) {
   const stemRef = useRef<SVGLineElement>(null);
+  const capRef = useRef<SVGPathElement>(null);
   const tipRef = useRef<SVGPathElement>(null);
   const initialV = useRef<number>(isOpen ? -1 : 1).current;
   const currentRef = useRef<number>(initialV);
@@ -696,26 +697,37 @@ function ProcessArrow({ isOpen }: { isOpen: boolean }) {
     const start = currentRef.current;
     if (start === target) return;
 
-    const applyState = (curveV: number, stemV: number) => {
-      currentRef.current = curveV;
-      const cy = 12 + curveV * 8;
-      const vy = 12 + curveV * 4;
-      const tail = vy - stemV * 10;
-      const y1 = Math.min(vy, tail);
-      const y2 = Math.max(vy, tail);
+    const applyState = (v: number) => {
+      currentRef.current = v;
+      const tipEndY = 12 + v * 3;
+      const cy = 12 + v * 11;
+      const capEndY = 12 - v * 5;
+      const capCy = 12 - v * 9;
+      const stemHalf = Math.abs(v) * 1.8;
+      const y1 = 12 - stemHalf;
+      const y2 = 12 + stemHalf;
 
       if (tipRef.current) {
-        tipRef.current.setAttribute("d", `M3 12Q12 ${cy.toFixed(2)} 21 12`);
+        tipRef.current.setAttribute(
+          "d",
+          `M3 ${tipEndY.toFixed(2)}Q12 ${cy.toFixed(2)} 21 ${tipEndY.toFixed(2)}`,
+        );
+      }
+      if (capRef.current) {
+        capRef.current.setAttribute(
+          "d",
+          `M8 ${capEndY.toFixed(2)}Q12 ${capCy.toFixed(2)} 16 ${capEndY.toFixed(2)}`,
+        );
       }
       if (stemRef.current) {
         stemRef.current.setAttribute("y1", y1.toFixed(2));
         stemRef.current.setAttribute("y2", y2.toFixed(2));
-        stemRef.current.style.opacity = Math.abs(stemV) < 0.03 ? "0" : "1";
+        stemRef.current.style.opacity = Math.abs(v) < 0.03 ? "0" : "1";
       }
     };
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      applyState(target, target);
+      applyState(target);
       return;
     }
 
@@ -724,28 +736,22 @@ function ProcessArrow({ isOpen }: { isOpen: boolean }) {
 
     const tick = (now: number) => {
       const t = Math.min(1, (now - startTime) / duration);
-      let curveV: number;
-      let stemV: number;
+      let v: number;
 
       if (t < 0.43) {
-        // Phase 1: stem retracts first while curve flattens into a straight line
-        const stemP = Math.min(1, t / 0.34);
-        const curveP = t / 0.43;
-        stemV = start * (1 - stemP * stemP);
-        curveV = start * (1 - curveP * curveP);
+        // Phase 1: eye blinks shut — both curves and stem stay locked together
+        const p = t / 0.43;
+        v = start * (1 - p * p);
       } else if (t <= 0.57) {
         // Phase 2: hold as a straight horizontal blink line
-        stemV = 0;
-        curveV = 0;
+        v = 0;
       } else {
-        // Phase 3: curve opens in the opposite direction, then stem extends out
-        const curveP = (t - 0.57) / 0.43;
-        const stemP = Math.max(0, (t - 0.66) / 0.34);
-        curveV = target * (1 - (1 - curveP) * (1 - curveP));
-        stemV = target * (1 - (1 - stemP) * (1 - stemP));
+        // Phase 3: eye opens in the opposite direction — curves and stem stay locked together
+        const p = (t - 0.57) / 0.43;
+        v = target * (1 - (1 - p) * (1 - p));
       }
 
-      applyState(curveV, stemV);
+      applyState(v);
       if (t < 1) {
         rafRef.current = window.requestAnimationFrame(tick);
       } else {
@@ -764,9 +770,11 @@ function ProcessArrow({ isOpen }: { isOpen: boolean }) {
     };
   }, [isOpen]);
 
-  const initialCy = 12 + initialV * 8;
-  const initialVy = 12 + initialV * 4;
-  const initialTail = initialVy - initialV * 10;
+  const initialTipEndY = 12 + initialV * 3;
+  const initialCy = 12 + initialV * 11;
+  const initialCapEndY = 12 - initialV * 5;
+  const initialCapCy = 12 - initialV * 9;
+  const initialStemHalf = Math.abs(initialV) * 1.8;
 
   return (
     <svg
@@ -779,18 +787,23 @@ function ProcessArrow({ isOpen }: { isOpen: boolean }) {
       strokeLinejoin="round"
       aria-hidden="true"
     >
+      <path
+        ref={capRef}
+        className="process-arrow-cap"
+        d={`M8 ${initialCapEndY}Q12 ${initialCapCy} 16 ${initialCapEndY}`}
+      />
       <line
         ref={stemRef}
         className="process-arrow-stem"
         x1="12"
-        y1={Math.min(initialVy, initialTail)}
+        y1={12 - initialStemHalf}
         x2="12"
-        y2={Math.max(initialVy, initialTail)}
+        y2={12 + initialStemHalf}
       />
       <path
         ref={tipRef}
         className="process-arrow-tip"
-        d={`M3 12Q12 ${initialCy} 21 12`}
+        d={`M3 ${initialTipEndY}Q12 ${initialCy} 21 ${initialTipEndY}`}
       />
     </svg>
   );
