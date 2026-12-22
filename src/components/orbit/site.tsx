@@ -17,7 +17,6 @@ import {
   Check,
   HeartHandshake,
   Globe,
-  ChevronDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -88,7 +87,7 @@ function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
             >
               <Globe aria-hidden="true" />
               <span>{current?.short ?? lang}</span>
-              <ChevronDown aria-hidden="true" />
+              <ProcessArrow isOpen={menuOpen} />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent
@@ -669,7 +668,7 @@ export function FAQList({
               >
                 <span>{question}</span>
                 <span className="faq-toggle" aria-hidden="true">
-                  [{isOpen ? "-" : "+"}]
+                  <ProcessArrow isOpen={isOpen} />
                 </span>
               </button>
               <div className={`faq-panel ${isOpen ? "is-open" : ""}`} aria-hidden={!isOpen}>
@@ -685,7 +684,90 @@ export function FAQList({
   );
 }
 const stepImages = [images.consultation, images.optical, images.examination, images.retina];
-function ProcessArrow() {
+function ProcessArrow({ isOpen }: { isOpen: boolean }) {
+  const stemRef = useRef<SVGLineElement>(null);
+  const tipRef = useRef<SVGPathElement>(null);
+  const initialV = useRef<number>(isOpen ? -1 : 1).current;
+  const currentRef = useRef<number>(initialV);
+  const rafRef = useRef<number>(0);
+
+  useEffect(() => {
+    const target = isOpen ? -1 : 1;
+    const start = currentRef.current;
+    if (start === target) return;
+
+    const applyState = (curveV: number, stemV: number) => {
+      currentRef.current = curveV;
+      const cy = 12 + curveV * 8;
+      const vy = 12 + curveV * 4;
+      const tail = vy - stemV * 10;
+      const y1 = Math.min(vy, tail);
+      const y2 = Math.max(vy, tail);
+
+      if (tipRef.current) {
+        tipRef.current.setAttribute("d", `M3 12Q12 ${cy.toFixed(2)} 21 12`);
+      }
+      if (stemRef.current) {
+        stemRef.current.setAttribute("y1", y1.toFixed(2));
+        stemRef.current.setAttribute("y2", y2.toFixed(2));
+        stemRef.current.style.opacity = Math.abs(stemV) < 0.03 ? "0" : "1";
+      }
+    };
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      applyState(target, target);
+      return;
+    }
+
+    const duration = 950;
+    const startTime = performance.now();
+
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - startTime) / duration);
+      let curveV: number;
+      let stemV: number;
+
+      if (t < 0.43) {
+        // Phase 1: stem retracts first while curve flattens into a straight line
+        const stemP = Math.min(1, t / 0.34);
+        const curveP = t / 0.43;
+        stemV = start * (1 - stemP * stemP);
+        curveV = start * (1 - curveP * curveP);
+      } else if (t <= 0.57) {
+        // Phase 2: hold as a straight horizontal blink line
+        stemV = 0;
+        curveV = 0;
+      } else {
+        // Phase 3: curve opens in the opposite direction, then stem extends out
+        const curveP = (t - 0.57) / 0.43;
+        const stemP = Math.max(0, (t - 0.66) / 0.34);
+        curveV = target * (1 - (1 - curveP) * (1 - curveP));
+        stemV = target * (1 - (1 - stemP) * (1 - stemP));
+      }
+
+      applyState(curveV, stemV);
+      if (t < 1) {
+        rafRef.current = window.requestAnimationFrame(tick);
+      } else {
+        rafRef.current = 0;
+      }
+    };
+
+    if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+    rafRef.current = window.requestAnimationFrame(tick);
+
+    return () => {
+      if (rafRef.current) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = 0;
+      }
+    };
+  }, [isOpen]);
+
+  const initialCy = 12 + initialV * 8;
+  const initialVy = 12 + initialV * 4;
+  const initialTail = initialVy - initialV * 10;
+
   return (
     <svg
       className="process-arrow"
@@ -697,14 +779,24 @@ function ProcessArrow() {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path className="process-arrow-stem" d="M12 5v14" />
-      <path className="process-arrow-tip" d="m19 12-7 7-7-7" />
+      <line
+        ref={stemRef}
+        className="process-arrow-stem"
+        x1="12"
+        y1={Math.min(initialVy, initialTail)}
+        x2="12"
+        y2={Math.max(initialVy, initialTail)}
+      />
+      <path
+        ref={tipRef}
+        className="process-arrow-tip"
+        d={`M3 12Q12 ${initialCy} 21 12`}
+      />
     </svg>
   );
 }
 export function Journey({ soft = false }: { soft?: boolean } = {}) {
   const [active, setActive] = useState<number | null>(0);
-  const [interacted, setInteracted] = useState(false);
   const { t } = useI18n();
   return (
     <section className={`reference-process ${soft ? "soft-section" : ""}`.trim()}>
@@ -722,16 +814,12 @@ export function Journey({ soft = false }: { soft?: boolean } = {}) {
                 className="process-trigger"
                 aria-expanded={isOpen}
                 aria-controls={`process-${index}`}
-                data-interacted={interacted ? "true" : "false"}
-                onClick={() => {
-                  setInteracted(true);
-                  setActive(isOpen ? null : index);
-                }}
+                onClick={() => setActive(isOpen ? null : index)}
               >
                 <span>
                   {String(index + 1).padStart(2, "0")} {step.name}
                 </span>
-                <ProcessArrow />
+                <ProcessArrow isOpen={isOpen} />
               </Button>
               <div
                 id={`process-${index}`}
