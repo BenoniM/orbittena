@@ -384,12 +384,10 @@ img {
   top: 0;
   height: 72px;
   z-index: 40;
-  background: var(--background);
+  background: transparent;
   transition:
     transform 0.35s var(--ease-editorial),
-    background-color 0.35s var(--ease-snappy),
-    color 0.35s var(--ease-snappy),
-    backdrop-filter 0.35s var(--ease-snappy);
+    color 0.35s var(--ease-snappy);
 }
 .site-header.is-hidden {
   transform: translateY(-100%);
@@ -401,10 +399,6 @@ img {
   color: var(--on-image);
   background: transparent;
 }
-.site-header.is-scrolled {
-  background: color-mix(in oklab, var(--background) 92%, transparent);
-  backdrop-filter: blur(12px);
-}
 .header-inner {
   height: 100%;
   display: grid;
@@ -412,7 +406,14 @@ img {
   align-items: center;
   gap: 24px;
   border-bottom: 1px solid var(--border);
-  transition: border-color 0.35s var(--ease-snappy);
+  transition:
+    border-color 0.35s var(--ease-snappy),
+    background-color 0.35s var(--ease-snappy),
+    backdrop-filter 0.35s var(--ease-snappy);
+}
+.site-header.is-scrolled .header-inner {
+  background: color-mix(in oklab, var(--background) 92%, transparent);
+  backdrop-filter: blur(12px);
 }
 .is-home:not(.is-scrolled) .header-inner {
   border-color: var(--image-border);
