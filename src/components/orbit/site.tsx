@@ -16,7 +16,6 @@ import {
   Baby,
   Check,
   HeartHandshake,
-  ArrowDown,
   Globe,
   ChevronDown,
 } from "lucide-react";
@@ -686,8 +685,26 @@ export function FAQList({
   );
 }
 const stepImages = [images.consultation, images.optical, images.examination, images.retina];
+function ProcessArrow() {
+  return (
+    <svg
+      className="process-arrow"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path className="process-arrow-stem" d="M12 5v14" />
+      <path className="process-arrow-tip" d="m19 12-7 7-7-7" />
+    </svg>
+  );
+}
 export function Journey({ soft = false }: { soft?: boolean } = {}) {
   const [active, setActive] = useState<number | null>(0);
+  const [interacted, setInteracted] = useState(false);
   const { t } = useI18n();
   return (
     <section className={`reference-process ${soft ? "soft-section" : ""}`.trim()}>
@@ -705,12 +722,16 @@ export function Journey({ soft = false }: { soft?: boolean } = {}) {
                 className="process-trigger"
                 aria-expanded={isOpen}
                 aria-controls={`process-${index}`}
-                onClick={() => setActive(isOpen ? null : index)}
+                data-interacted={interacted ? "true" : "false"}
+                onClick={() => {
+                  setInteracted(true);
+                  setActive(isOpen ? null : index);
+                }}
               >
                 <span>
                   {String(index + 1).padStart(2, "0")} {step.name}
                 </span>
-                {isOpen ? <ArrowDown /> : <ArrowUpRight />}
+                <ProcessArrow />
               </Button>
               <div
                 id={`process-${index}`}
