@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, RotateCcw, MoveHorizontal } from "lucide-react";
+import { RotateCcw, MoveHorizontal } from "lucide-react";
+import { EyeArrow } from "@/components/orbit/eye-arrow";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import { Reveal, ParallaxBackground } from "@/components/orbit/motion";
@@ -327,7 +328,7 @@ export function EyeExplorer3D({
           <p>{activePart.detail}</p>
           <Button variant="orbit" asChild>
             <Link to={`/services/${activePart.serviceSlug}`}>
-              {t.eyeModel.exploreService} <ArrowRight />
+              {t.eyeModel.exploreService} <EyeArrow direction="right" />
             </Link>
           </Button>
         </div>

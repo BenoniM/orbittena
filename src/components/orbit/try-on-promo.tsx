@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Camera, Sparkles } from "lucide-react";
+import { Camera, Sparkles } from "lucide-react";
+import { EyeArrow } from "@/components/orbit/eye-arrow";
 import { HeroImage } from "@/components/orbit/hero-image";
 import { GlassesFrame } from "@/components/orbit/glasses-frames";
 import { Reveal, ParallaxBackground } from "@/components/orbit/motion";
@@ -43,7 +44,7 @@ export function TryOnPromo({
       <h2>{t.tryOn.homeTitle}</h2>
       <p>{t.tryOn.homeText}</p>
       <Link className="reference-cta" to="/try-on">
-        <Camera aria-hidden="true" /> {t.tryOn.homeCta} <ArrowRight aria-hidden="true" />
+        <Camera aria-hidden="true" /> {t.tryOn.homeCta} <EyeArrow direction="right" />
       </Link>
     </Reveal>
   );
@@ -78,7 +79,7 @@ export function TryOnPromo({
               </div>
             </div>
             <Link className="reference-cta try-on-promo-cta" to="/try-on">
-              <Camera aria-hidden="true" /> {t.tryOn.homeCta} <ArrowRight aria-hidden="true" />
+              <Camera aria-hidden="true" /> {t.tryOn.homeCta} <EyeArrow direction="right" />
             </Link>
           </Reveal>
           <div className="try-on-promo-editorial-visual">{visual}</div>

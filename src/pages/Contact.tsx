@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { EyeArrow } from "@/components/orbit/eye-arrow";
 import { images, clinic } from "@/lib/orbit";
 import background from "@/assets/architectural-hero.webp.asset.json";
 import { AppointmentButton, SectionHeader } from "@/components/orbit/site";
@@ -84,7 +84,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noreferrer"
               >
-                {t.common.googleMaps} <ArrowUpRight />
+                {t.common.googleMaps} <EyeArrow direction="up-right" />
               </a>
             </Reveal>
             <Reveal variant="fade-up" delay={100} className="contact-plan-col">

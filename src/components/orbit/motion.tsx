@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { EyeArrow } from "@/components/orbit/eye-arrow";
 import { HeroImage } from "@/components/orbit/hero-image";
 
 function prefersReducedMotion() {
@@ -425,7 +425,7 @@ export function PickPathScrollSection({
                     <h3>{path.title}</h3>
                     <p>{path.text}</p>
                     <span className="path-scroll-card-cta">
-                      <ArrowRight />
+                      <EyeArrow direction="right" />
                     </span>
                   </div>
                 </div>
@@ -584,7 +584,7 @@ export function ServiceScrollSection({
                     to={`/services/${item.slug}`}
                     className="service-scroll-cta"
                   >
-                    {learnMoreLabel} <ArrowRight aria-hidden="true" />
+                    {learnMoreLabel} <EyeArrow direction="right" />
                   </Link>
                 </div>
               );

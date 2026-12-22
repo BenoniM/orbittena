@@ -2,7 +2,7 @@ import { Link, useParams, Navigate } from "react-router-dom";
 import { specialists, services } from "@/lib/orbit";
 import { PageIntro, AppointmentButton } from "@/components/orbit/site";
 import { Reveal } from "@/components/orbit/motion";
-import { ArrowUpRight } from "lucide-react";
+import { EyeArrow } from "@/components/orbit/eye-arrow";
 import { usePageHead } from "@/lib/usePageHead";
 
 export default function SpecialistProfile() {
@@ -41,7 +41,7 @@ export default function SpecialistProfile() {
                     to={`/services/${item.slug}`}
                   >
                     {item.name}
-                    <ArrowUpRight />
+                    <EyeArrow direction="up-right" />
                   </Link>
                 ))}
             </div>

@@ -5,7 +5,7 @@ import { Reveal } from "@/components/orbit/motion";
 import { TryOnPromo } from "@/components/orbit/try-on-promo";
 import { useI18n } from "@/lib/i18n";
 import { usePageHead } from "@/lib/usePageHead";
-import { ArrowUpRight } from "lucide-react";
+import { EyeArrow } from "@/components/orbit/eye-arrow";
 
 export default function ServiceDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -73,7 +73,7 @@ export default function ServiceDetail() {
                     to={`/specialists/${person.slug}`}
                   >
                     {person.name}
-                    <ArrowUpRight />
+                    <EyeArrow direction="up-right" />
                   </Link>
                 ))}
               </Reveal>
@@ -101,14 +101,14 @@ export default function ServiceDetail() {
                     <h3>{t.servicesText[item.slug]?.name ?? item.name}</h3>
                     <p>{t.servicesText[item.slug]?.description ?? item.description}</p>
                     <span className="service-bottom">
-                      {t.common.learnMore} <ArrowUpRight />
+                      {t.common.learnMore} <EyeArrow direction="up-right" />
                     </span>
                   </Link>
                 </Reveal>
               ))}
           </div>
           <Link className="text-link mt-8" to="/services">
-            {t.common.allServices} <ArrowUpRight />
+            {t.common.allServices} <EyeArrow direction="up-right" />
           </Link>
         </div>
       </section>

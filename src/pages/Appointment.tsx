@@ -16,7 +16,8 @@ import { usePageHead } from "@/lib/usePageHead";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { ArrowUpRight, CalendarDays, ShieldCheck } from "lucide-react";
+import { CalendarDays, ShieldCheck } from "lucide-react";
+import { EyeArrow } from "@/components/orbit/eye-arrow";
 
 const HERO_IMAGES = [
   {
@@ -230,14 +231,14 @@ export default function Appointment() {
                 {t.pages.appointment.privacyNote}
               </p>
               <Button type="submit" variant="orbit" size="lg">
-                {t.pages.appointment.submit} <ArrowUpRight />
+                {t.pages.appointment.submit} <EyeArrow direction="up-right" />
               </Button>
               {checked && (
                 <div ref={noticeRef} tabIndex={-1} role="status" className="notice mt-6">
                   <strong>{t.pages.appointment.readyTitle}</strong>
                   <p>{t.pages.appointment.readyBody}</p>
                   <a className="text-link" href={`mailto:${clinic.email}`}>
-                    {t.pages.appointment.emailClinic} <ArrowUpRight />
+                    {t.pages.appointment.emailClinic} <EyeArrow direction="up-right" />
                   </a>
                 </div>
               )}

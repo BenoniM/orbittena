@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { EyeArrow } from "@/components/orbit/eye-arrow";
 import { images, services } from "@/lib/orbit";
 import background from "@/assets/architectural-hero.webp.asset.json";
 import {
@@ -78,7 +78,7 @@ export default function Home() {
               {t.hero.linkKids}
             </Link>
             <Link className="reference-cta" to="/services">
-              {t.hero.cta} <ArrowRight />
+              {t.hero.cta} <EyeArrow direction="right" />
             </Link>
           </div>
         </div>
@@ -94,7 +94,7 @@ export default function Home() {
         storyP2={t.home.storyP2}
         cta={
           <Link className="reference-cta" to="/about">
-            {t.home.storyCta} <ArrowRight />
+            {t.home.storyCta} <EyeArrow direction="right" />
           </Link>
         }
         ideaTitle1={t.home.ideaTitle1}
@@ -134,10 +134,10 @@ export default function Home() {
             </Reveal>
             <div className="focus-split-actions">
               <Link className="reference-cta" to="/try-on">
-                {t.tryOn.homeCta} <ArrowRight aria-hidden="true" />
+                {t.tryOn.homeCta} <EyeArrow direction="right" />
               </Link>
               <Link className="text-link" to={`/services/${focusPart.serviceSlug}`}>
-                {t.eyeModel.exploreService} <ArrowRight aria-hidden="true" />
+                {t.eyeModel.exploreService} <EyeArrow direction="right" />
               </Link>
             </div>
           </div>
@@ -188,7 +188,7 @@ export default function Home() {
           <Reveal variant="fade-up" delay={100}>
             <p>{t.home.calloutSub}</p>
             <Link className="reference-cta" to="/appointment?service=help">
-              {t.nav.appointment} <ArrowRight />
+              {t.nav.appointment} <EyeArrow direction="right" />
             </Link>
           </Reveal>
         </div>
@@ -202,7 +202,7 @@ export default function Home() {
             </Reveal>
             <SpecialistGrid />
             <Link className="text-link mt-10" to="/specialists">
-              {t.home.meetTeam} <ArrowRight />
+              {t.home.meetTeam} <EyeArrow direction="right" />
             </Link>
           </div>
         </section>
@@ -216,7 +216,7 @@ export default function Home() {
             <FAQList
               action={
                 <Link className="text-link" to="/faq">
-                  {t.home.allFaqs} <ArrowRight />
+                  {t.home.allFaqs} <EyeArrow direction="right" />
                 </Link>
               }
             />
