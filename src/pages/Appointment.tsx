@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
+import { format, parseISO, startOfToday } from "date-fns";
 import {
   images,
   services,
@@ -13,7 +14,9 @@ import { Reveal } from "@/components/orbit/motion";
 import { useI18n } from "@/lib/i18n";
 import { usePageHead } from "@/lib/usePageHead";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { ArrowUpRight, CalendarDays, ShieldCheck } from "lucide-react";
 
 const HERO_IMAGES = [
   {
@@ -63,8 +66,11 @@ export default function Appointment() {
   });
   const [errors, setErrors] = useState<Partial<Record<keyof AppointmentInput, string>>>({});
   const [checked, setChecked] = useState(false);
+  const [dateOpen, setDateOpen] = useState(false);
   const noticeRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const selectedDate = values.date ? parseISO(values.date) : undefined;
+  const today = startOfToday();
   const change = (key: keyof AppointmentInput, value: string) => {
     setValues((previous) => ({ ...previous, [key]: value }));
     setChecked(false);
@@ -177,16 +183,38 @@ export default function Appointment() {
                 </div>
                 <div className="form-field">
                   <label htmlFor="date">{t.pages.appointment.date} *</label>
-                  <input
-                    id="date"
-                    name="date"
-                    type="date"
-                    value={values.date}
-                    onChange={(e) => change("date", e.target.value)}
-                    required
-                    aria-invalid={!!errors.date}
-                    aria-describedby="date-help date-error"
-                  />
+                  <Popover open={dateOpen} onOpenChange={setDateOpen}>
+                    <PopoverTrigger asChild>
+                      <button
+                        id="date"
+                        name="date"
+                        type="button"
+                        className="date-picker-trigger"
+                        data-empty={!selectedDate}
+                        aria-invalid={!!errors.date}
+                        aria-describedby="date-help date-error"
+                      >
+                        <span>
+                          {selectedDate ? format(selectedDate, "EEE, MMM d, yyyy") : "Select a date"}
+                        </span>
+                        <CalendarDays aria-hidden="true" />
+                      </button>
+                    </PopoverTrigger>
+                    <PopoverContent align="start" sideOffset={6} className="orbit-calendar-popover">
+                      <Calendar
+                        mode="single"
+                        selected={selectedDate}
+                        onSelect={(day) => {
+                          if (!day) return;
+                          change("date", format(day, "yyyy-MM-dd"));
+                          setDateOpen(false);
+                        }}
+                        disabled={{ before: today }}
+                        className="orbit-calendar"
+                        initialFocus
+                      />
+                    </PopoverContent>
+                  </Popover>
                   <span id="date-help" className="text-xs font-normal text-muted-foreground">
                     {t.pages.appointment.dateHelp}
                   </span>
