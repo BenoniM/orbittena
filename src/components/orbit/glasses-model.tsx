@@ -1,7 +1,12 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, type MutableRefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import type { FrameColorId, FrameId, GlassesFit } from "@/lib/glasses";
+import type {
+  FrameColorId,
+  FrameId,
+  GlassesFit,
+  LensSelection,
+} from "@/lib/glasses";
 import {
   getGlassesModelScale,
   TRY_ON_CAMERA_FOV,
@@ -25,6 +30,7 @@ type Props = {
   triangles: number[];
   id: FrameId;
   color: FrameColorId;
+  lens: LensSelection;
   onError: () => void;
 };
 
@@ -51,7 +57,7 @@ function createContactShadowTexture() {
   return texture;
 }
 
-function CompleteModel({ id, color, ...props }: Omit<Props, "onError">) {
+function CompleteModel({ id, color, lens, ...props }: Omit<Props, "onError">) {
   const groupRef = useRef<THREE.Group>(null);
   const headGroupRef = useRef<THREE.Group>(null);
   const shadowGroupRef = useRef<THREE.Group>(null);
@@ -62,13 +68,19 @@ function CompleteModel({ id, color, ...props }: Omit<Props, "onError">) {
   const lastLightSampleRef = useRef(0);
   const currentLightingRef = useRef<SceneLighting>({ ...DEFAULT_SCENE_LIGHTING });
   const targetLightingRef = useRef<SceneLighting>({ ...DEFAULT_SCENE_LIGHTING });
+  const lensRef = useRef<LensSelection>(lens);
   const { gl, scene, camera, size } = useThree();
 
   const { model, materials, hingeSpec } = useMemo(() => {
-    const matSet = createGlassesMaterials(id, color);
+    const matSet = createGlassesMaterials(id, color, lensRef.current);
     const frame = buildGlassesFrame(id, matSet);
     return { model: frame, materials: matSet, hingeSpec: getFrameHingeSpec(id) };
   }, [id, color]);
+
+  useEffect(() => {
+    lensRef.current = lens;
+    materials.updateLens(lens);
+  }, [lens, materials]);
 
   const { faceOcclusion, headOcclusion, neckOcclusion, torsoOcclusion } = useMemo(() => {
     const occluderMat = new THREE.MeshBasicMaterial({

@@ -1,5 +1,11 @@
 import * as THREE from "three";
-import type { FrameColorId, FrameId } from "@/lib/glasses";
+import {
+  DEFAULT_LENS_SELECTION,
+  getLensSwatch,
+  type FrameColorId,
+  type FrameId,
+  type LensSelection,
+} from "@/lib/glasses";
 
 export type GlassesMaterialSet = {
   primary: THREE.MeshPhysicalMaterial;
@@ -7,10 +13,63 @@ export type GlassesMaterialSet = {
   templeTip: THREE.MeshPhysicalMaterial;
   nosePad: THREE.MeshPhysicalMaterial;
   lens: THREE.MeshPhysicalMaterial;
+  updateLens: (selection: LensSelection) => void;
   dispose: () => void;
 };
 
 const METAL_STYLES = new Set<FrameId>(["aviator", "round", "geometric"]);
+
+function createGradientLensTextures(
+  topColor: string,
+  topOpacity: number,
+  bottomColor: string,
+  bottomOpacity: number,
+) {
+  const colorCanvas = document.createElement("canvas");
+  colorCanvas.width = 16;
+  colorCanvas.height = 128;
+  const colorCtx = colorCanvas.getContext("2d");
+  let colorMap: THREE.CanvasTexture | null = null;
+  if (colorCtx) {
+    const grad = colorCtx.createLinearGradient(0, 0, 0, colorCanvas.height);
+    grad.addColorStop(0, topColor);
+    grad.addColorStop(0.45, topColor);
+    grad.addColorStop(1, bottomColor);
+    colorCtx.fillStyle = grad;
+    colorCtx.fillRect(0, 0, colorCanvas.width, colorCanvas.height);
+    colorMap = new THREE.CanvasTexture(colorCanvas);
+    colorMap.colorSpace = THREE.SRGBColorSpace;
+    colorMap.wrapS = THREE.ClampToEdgeWrapping;
+    colorMap.wrapT = THREE.ClampToEdgeWrapping;
+    colorMap.needsUpdate = true;
+  }
+
+  const alphaCanvas = document.createElement("canvas");
+  alphaCanvas.width = 16;
+  alphaCanvas.height = 128;
+  const alphaCtx = alphaCanvas.getContext("2d");
+  let alphaMap: THREE.CanvasTexture | null = null;
+  if (alphaCtx) {
+    const toByte = (alpha: number) => Math.round(Math.min(1, Math.max(0, alpha)) * 255);
+    const top = toByte(topOpacity);
+    const mid = toByte(topOpacity * 0.68);
+    const low = toByte(Math.max(bottomOpacity * 1.45, 0.24));
+    const bot = toByte(bottomOpacity);
+    const grad = alphaCtx.createLinearGradient(0, 0, 0, alphaCanvas.height);
+    grad.addColorStop(0, `rgb(${top}, ${top}, ${top})`);
+    grad.addColorStop(0.42, `rgb(${mid}, ${mid}, ${mid})`);
+    grad.addColorStop(0.76, `rgb(${low}, ${low}, ${low})`);
+    grad.addColorStop(1, `rgb(${bot}, ${bot}, ${bot})`);
+    alphaCtx.fillStyle = grad;
+    alphaCtx.fillRect(0, 0, alphaCanvas.width, alphaCanvas.height);
+    alphaMap = new THREE.CanvasTexture(alphaCanvas);
+    alphaMap.wrapS = THREE.ClampToEdgeWrapping;
+    alphaMap.wrapT = THREE.ClampToEdgeWrapping;
+    alphaMap.needsUpdate = true;
+  }
+
+  return { colorMap, alphaMap };
+}
 
 function createTortoiseTexture() {
   const canvas = document.createElement("canvas");
@@ -61,7 +120,11 @@ function createTortoiseTexture() {
   return texture;
 }
 
-export function createGlassesMaterials(id: FrameId, color: FrameColorId): GlassesMaterialSet {
+export function createGlassesMaterials(
+  id: FrameId,
+  color: FrameColorId,
+  initialLens: LensSelection = DEFAULT_LENS_SELECTION,
+): GlassesMaterialSet {
   const isMetalStyle = METAL_STYLES.has(id);
   const tortoiseTexture =
     color === "tortoise" || (color === "gold" && isMetalStyle) ? createTortoiseTexture() : null;
@@ -165,14 +228,82 @@ export function createGlassesMaterials(id: FrameId, color: FrameColorId): Glasse
     side: THREE.DoubleSide,
   });
 
+  let lensColorMap: THREE.CanvasTexture | null = null;
+  let lensAlphaMap: THREE.CanvasTexture | null = null;
+  const updateLens = (selection: LensSelection) => {
+    const swatch = getLensSwatch(selection);
+    lensColorMap?.dispose();
+    lensAlphaMap?.dispose();
+    lensColorMap = null;
+    lensAlphaMap = null;
+
+    if (selection.category === "gradient") {
+      const created = createGradientLensTextures(
+        swatch.color,
+        swatch.opacity,
+        swatch.bottomColor ?? "#dfe4ec",
+        swatch.bottomOpacity ?? 0.14,
+      );
+      lensColorMap = created.colorMap;
+      lensAlphaMap = created.alphaMap;
+      lens.color.set("#ffffff");
+      lens.map = lensColorMap;
+      lens.alphaMap = lensAlphaMap;
+      lens.emissive.set("#ffffff");
+      lens.emissiveMap = lensColorMap;
+      lens.emissiveIntensity = 0.28;
+      lens.opacity = 1;
+      lens.roughness = 0.08;
+      lens.metalness = 0.02;
+      lens.clearcoat = 0.55;
+      lens.clearcoatRoughness = 0.05;
+      lens.iridescence = 0.06;
+      lens.envMapIntensity = 0.45;
+    } else if (selection.category === "solid") {
+      lens.color.set(swatch.color);
+      lens.map = null;
+      lens.alphaMap = null;
+      lens.emissive.set(swatch.color);
+      lens.emissiveMap = null;
+      lens.emissiveIntensity = 0.24;
+      lens.opacity = swatch.opacity;
+      lens.roughness = 0.08;
+      lens.metalness = 0.02;
+      lens.clearcoat = 0.55;
+      lens.clearcoatRoughness = 0.05;
+      lens.iridescence = 0.06;
+      lens.envMapIntensity = 0.45;
+    } else {
+      lens.color.set(swatch.color);
+      lens.map = null;
+      lens.alphaMap = null;
+      lens.emissive.set("#000000");
+      lens.emissiveMap = null;
+      lens.emissiveIntensity = 0;
+      lens.opacity = swatch.opacity;
+      lens.roughness = 0.02;
+      lens.metalness = 0.02;
+      lens.clearcoat = 1.0;
+      lens.clearcoatRoughness = 0.015;
+      lens.iridescence = 0.38;
+      lens.envMapIntensity = 1.45;
+    }
+    lens.needsUpdate = true;
+  };
+
+  updateLens(initialLens);
+
   return {
     primary,
     metal,
     templeTip,
     nosePad,
     lens,
+    updateLens,
     dispose: () => {
       tortoiseTexture?.dispose();
+      lensColorMap?.dispose();
+      lensAlphaMap?.dispose();
       primary.dispose();
       metal.dispose();
       templeTip.dispose();

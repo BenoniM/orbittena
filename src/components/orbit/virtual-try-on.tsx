@@ -5,7 +5,6 @@ import {
   Check,
   Download,
   LoaderCircle,
-  LockKeyhole,
   RotateCcw,
   ScanFace,
   Sparkles,
@@ -14,14 +13,16 @@ import type { FaceLandmarker } from "@mediapipe/tasks-vision";
 import { Button } from "@/components/ui/button";
 import { SectionHeader } from "@/components/orbit/site";
 import { GlassesFrame } from "@/components/orbit/glasses-frames";
+import { GlassesConfiguratorDock } from "@/components/orbit/glasses-configurator-dock";
 import {
-  FRAME_COLORS,
+  DEFAULT_LENS_SELECTION,
   FRAME_IDS,
   readFacialPose,
   smoothGlassesFit,
   type FrameColorId,
   type FrameId,
   type GlassesFit,
+  type LensSelection,
 } from "@/lib/glasses";
 import { calculateGlassesAttachment, type GlassesAttachment } from "@/lib/glasses-attachment";
 import type { GlassesModelHandle } from "@/components/orbit/glasses-model";
@@ -54,12 +55,11 @@ export function VirtualTryOn() {
   const [errorMessage, setErrorMessage] = useState("");
   const [frameId, setFrameId] = useState<FrameId>("rectangle");
   const [colorId, setColorId] = useState<FrameColorId>("ink");
+  const [lens, setLens] = useState<LensSelection>(DEFAULT_LENS_SELECTION);
   const [size, setSize] = useState(100);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [triangles, setTriangles] = useState<number[]>([]);
-
-  const selectedColor = FRAME_COLORS.find((color) => color.id === colorId) ?? FRAME_COLORS[0];
 
   const updateFaceVisibility = useCallback((visible: boolean) => {
     if (faceVisibleRef.current === visible) return;
@@ -396,6 +396,7 @@ export function VirtualTryOn() {
                       triangles={triangles}
                       id={frameId}
                       color={colorId}
+                      lens={lens}
                       onError={() => {
                         setStatus("error");
                         setErrorMessage(copy.modelError);
@@ -449,66 +450,23 @@ export function VirtualTryOn() {
           </div>
         </fieldset>
 
-        <div className="try-on-controls">
-          <p className="try-on-style-description">
-            <strong>{copy.styles[frameId].name}</strong> — {copy.styles[frameId].description}
-          </p>
-
-          <div className="try-on-controls-footer">
-            <fieldset>
-              <legend>{copy.colorLabel}</legend>
-              <div className="try-on-color-row">
-                {FRAME_COLORS.map((color) => (
-                  <button
-                    key={color.id}
-                    type="button"
-                    className={`try-on-color ${colorId === color.id ? "is-active" : ""}`}
-                    aria-label={copy.colors[color.id]}
-                    aria-pressed={colorId === color.id}
-                    title={copy.colors[color.id]}
-                    onClick={() => {
-                      setColorId(color.id);
-                      setSaved(false);
-                    }}
-                  >
-                    <span style={{ backgroundColor: color.value }} aria-hidden="true" />
-                    {colorId === color.id ? <Check aria-hidden="true" /> : null}
-                  </button>
-                ))}
-              </div>
-              <span className="try-on-color-name">{copy.colors[colorId]}</span>
-            </fieldset>
-
-            <div className="try-on-size-control">
-              <label htmlFor="frame-size">{copy.sizeLabel}</label>
-              <output htmlFor="frame-size">{size}%</output>
-              <input
-                id="frame-size"
-                type="range"
-                min="80"
-                max="120"
-                step="1"
-                value={size}
-                onChange={(event) => {
-                  setSize(Number(event.target.value));
-                  setSaved(false);
-                }}
-              />
-              <Button variant="ghost" size="sm" onClick={() => setSize(100)} disabled={size === 100}>
-                <RotateCcw aria-hidden="true" /> {copy.resetFit}
-              </Button>
-            </div>
-
-            <p className="notice">{copy.inventoryNote}</p>
-          </div>
-
-          <div className="try-on-privacy">
-            <LockKeyhole aria-hidden="true" />
-            <p>
-              <strong>{copy.privacyTitle}</strong> {copy.privacy}
-            </p>
-          </div>
-        </div>
+        <GlassesConfiguratorDock
+          colorId={colorId}
+          lens={lens}
+          size={size}
+          onColorChange={(id) => {
+            setColorId(id);
+            setSaved(false);
+          }}
+          onLensChange={(nextLens) => {
+            setLens(nextLens);
+            setSaved(false);
+          }}
+          onSizeChange={(nextSize) => {
+            setSize(nextSize);
+            setSaved(false);
+          }}
+        />
       </div>
     </div>
   );

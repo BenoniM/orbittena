@@ -25,6 +25,112 @@ export const FRAME_COLORS = [
 ] as const;
 export type FrameColorId = (typeof FRAME_COLORS)[number]["id"];
 
+export const LENS_CATEGORIES = ["clear", "solid", "gradient"] as const;
+export type LensCategory = (typeof LENS_CATEGORIES)[number];
+
+export type LensSwatch = {
+  id: string;
+  swatch: string;
+  swatchEnd?: string;
+  color: string;
+  bottomColor?: string;
+  opacity: number;
+  bottomOpacity?: number;
+};
+
+export type LensSelection = {
+  category: LensCategory;
+  id: string;
+};
+
+export const CLEAR_LENS_SWATCH: LensSwatch = {
+  id: "everyday",
+  swatch: "#f4f6f9",
+  color: "#eef5ff",
+  opacity: 0.055,
+};
+
+export const SOLID_LENS_SWATCHES = [
+  { id: "smoke", swatch: "#181a1f", color: "#121419", opacity: 0.84 },
+  { id: "espresso", swatch: "#7f6467", color: "#6c4e52", opacity: 0.72 },
+  { id: "navy", swatch: "#1d3d73", color: "#17376e", opacity: 0.82 },
+  { id: "peach", swatch: "#e2c3b3", color: "#d6a994", opacity: 0.56 },
+  { id: "mist", swatch: "#eceff3", color: "#cfd8e6", opacity: 0.34 },
+] as const satisfies readonly LensSwatch[];
+
+export const GRADIENT_LENS_SWATCHES = [
+  {
+    id: "slate",
+    swatch: "#595d63",
+    swatchEnd: "#e3e5e8",
+    color: "#363a40",
+    bottomColor: "#d9dce2",
+    opacity: 0.88,
+    bottomOpacity: 0.14,
+  },
+  {
+    id: "plum",
+    swatch: "#633d40",
+    swatchEnd: "#dfd0cf",
+    color: "#51292d",
+    bottomColor: "#dbc4c2",
+    opacity: 0.88,
+    bottomOpacity: 0.14,
+  },
+  {
+    id: "steel",
+    swatch: "#3a5f88",
+    swatchEnd: "#d2e0ef",
+    color: "#244975",
+    bottomColor: "#c8d9eb",
+    opacity: 0.88,
+    bottomOpacity: 0.14,
+  },
+  {
+    id: "rose",
+    swatch: "#9e6b69",
+    swatchEnd: "#f1e3e2",
+    color: "#8f514f",
+    bottomColor: "#edd8d6",
+    opacity: 0.84,
+    bottomOpacity: 0.14,
+  },
+  {
+    id: "seafoam",
+    swatch: "#528a82",
+    swatchEnd: "#d7ebe8",
+    color: "#33756c",
+    bottomColor: "#cce4e0",
+    opacity: 0.84,
+    bottomOpacity: 0.14,
+  },
+  {
+    id: "sky",
+    swatch: "#267cb5",
+    swatchEnd: "#cce6f7",
+    color: "#1668a3",
+    bottomColor: "#c1dff5",
+    opacity: 0.88,
+    bottomOpacity: 0.14,
+  },
+] as const satisfies readonly LensSwatch[];
+
+export const LENS_SWATCHES_BY_CATEGORY: Record<LensCategory, readonly LensSwatch[]> = {
+  clear: [CLEAR_LENS_SWATCH],
+  solid: SOLID_LENS_SWATCHES,
+  gradient: GRADIENT_LENS_SWATCHES,
+};
+
+export const DEFAULT_LENS_SELECTION: LensSelection = {
+  category: "clear",
+  id: CLEAR_LENS_SWATCH.id,
+};
+
+export function getLensSwatch(selection: LensSelection): LensSwatch {
+  const list = LENS_SWATCHES_BY_CATEGORY[selection.category];
+  return list.find((item) => item.id === selection.id) ?? list[0] ?? CLEAR_LENS_SWATCH;
+}
+
 export type GlassesPoint = { x: number; y: number };
 export type VideoSize = { width: number; height: number };
 export type HeadPose = { yaw: number; pitch: number };

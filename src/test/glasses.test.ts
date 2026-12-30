@@ -1,11 +1,16 @@
 import { describe, expect, it } from "vitest";
 import {
+  DEFAULT_LENS_SELECTION,
   FRAME_IDS,
+  GRADIENT_LENS_SWATCHES,
+  SOLID_LENS_SWATCHES,
   calculateGlassesFit,
   getGlassesProjection,
+  getLensSwatch,
   readFacialPose,
   smoothGlassesFit,
 } from "@/lib/glasses";
+import { createGlassesMaterials } from "@/lib/glasses-materials";
 
 describe("glasses collection", () => {
   it("offers eight distinct photorealistic frame styles", () => {
@@ -159,5 +164,42 @@ describe("smooth glasses tracking", () => {
 
     expect(Math.abs(smoothed.angle)).toBeGreaterThan(179);
     expect(Math.abs(smoothed.angle)).toBeLessThanOrEqual(180);
+  });
+});
+
+describe("lens customization options", () => {
+  it("provides the clear, solid, and gradient swatch collections", () => {
+    expect(SOLID_LENS_SWATCHES).toHaveLength(5);
+    expect(GRADIENT_LENS_SWATCHES).toHaveLength(6);
+    expect(getLensSwatch(DEFAULT_LENS_SELECTION).id).toBe("everyday");
+    expect(getLensSwatch({ category: "solid", id: "navy" }).id).toBe("navy");
+    expect(getLensSwatch({ category: "gradient", id: "missing" }).id).toBe("slate");
+  });
+
+  it("updates 3D lens material state across clear, solid, and gradient selections", () => {
+    const materials = createGlassesMaterials("rectangle", "ink");
+    expect(materials.lens.opacity).toBeCloseTo(0.055);
+    expect(materials.lens.emissiveIntensity).toBe(0);
+
+    materials.updateLens({ category: "solid", id: "navy" });
+    expect(materials.lens.color.getHexString()).toBe("17376e");
+    expect(materials.lens.emissive.getHexString()).toBe("17376e");
+    expect(materials.lens.opacity).toBeCloseTo(0.82);
+    expect(materials.lens.emissiveIntensity).toBeGreaterThan(0);
+
+    materials.updateLens({ category: "gradient", id: "sky" });
+    expect(materials.lens.color.getHexString()).toBe("ffffff");
+    expect(materials.lens.emissive.getHexString()).toBe("ffffff");
+    expect(materials.lens.opacity).toBe(1);
+    expect(materials.lens.emissiveIntensity).toBeGreaterThan(0);
+
+    materials.updateLens(DEFAULT_LENS_SELECTION);
+    expect(materials.lens.map).toBeNull();
+    expect(materials.lens.alphaMap).toBeNull();
+    expect(materials.lens.emissiveMap).toBeNull();
+    expect(materials.lens.opacity).toBeCloseTo(0.055);
+    expect(materials.lens.emissiveIntensity).toBe(0);
+
+    materials.dispose();
   });
 });

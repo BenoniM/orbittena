@@ -143,6 +143,17 @@ export interface Copy {
     inventoryNote: string;
     styles: Record<FrameId, { name: string; description: string }>;
     colors: { ink: string; tortoise: string; gold: string };
+    dock: {
+      frameGroup: string;
+      lensesGroup: string;
+      colorLabel: string;
+      clearLabel: string;
+      clearSub: string;
+      solidLabel: string;
+      gradientLabel: string;
+      colorsCount: string;
+      lensNames: Record<string, string>;
+    };
     tipsTitle: string;
     tips: [string, string, string];
   };
@@ -400,6 +411,30 @@ export const translations: Record<Lang, Copy> = {
         geometric: { name: "Geometric", description: "Soft hexagonal lenses with a contemporary angular character." },
       },
       colors: { ink: "Dark ink", tortoise: "Warm brown", gold: "Soft gold" },
+      dock: {
+        frameGroup: "Frame",
+        lensesGroup: "Lenses",
+        colorLabel: "Color",
+        clearLabel: "Clear",
+        clearSub: "Everyday",
+        solidLabel: "Solid tint",
+        gradientLabel: "Gradient tint",
+        colorsCount: "{count} colors",
+        lensNames: {
+          everyday: "Everyday",
+          smoke: "Smoke",
+          espresso: "Espresso",
+          navy: "Navy",
+          peach: "Soft peach",
+          mist: "Light mist",
+          slate: "Slate",
+          plum: "Plum",
+          steel: "Steel blue",
+          rose: "Dusty rose",
+          seafoam: "Seafoam",
+          sky: "Sky blue",
+        },
+      },
       tipsTitle: "For a clearer preview",
       tips: [
         "Find even, natural light and remove your current glasses.",
@@ -686,6 +721,30 @@ export const translations: Record<Lang, Copy> = {
         geometric: { name: "ጂዎሜትሪክ", description: "ለስላሳ ስድስት ማዕዘን ሌንሶች እና ዘመናዊ መልክ።" },
       },
       colors: { ink: "ጥቁር", tortoise: "ሙቅ ቡናማ", gold: "ለስላሳ ወርቃማ" },
+      dock: {
+        frameGroup: "ፍሬም",
+        lensesGroup: "ሌንሶች",
+        colorLabel: "ቀለም",
+        clearLabel: "ግልጽ",
+        clearSub: "የዕለት ተዕለት",
+        solidLabel: "ሙሉ ጥላ",
+        gradientLabel: "ቅልቅል ጥላ",
+        colorsCount: "{count} ቀለሞች",
+        lensNames: {
+          everyday: "የዕለት ተዕለት",
+          smoke: "ጭስ ጥቁር",
+          espresso: "ቡናማ",
+          navy: "ሰማያዊ",
+          peach: "ፒች",
+          mist: "ቀላል ግልጽ",
+          slate: "ግራጫ",
+          plum: "ወይን ጠጅ",
+          steel: "ብረታማ ሰማያዊ",
+          rose: "ሮዝ",
+          seafoam: "ባሕር አረንጓዴ",
+          sky: "ሰማይ ሰማያዊ",
+        },
+      },
       tipsTitle: "ለጥሩ ምሳሌ",
       tips: [
         "አንፃፃሪ ተፈጥሯዊ ብርሃን ይፈልጉ እና የአሁኑን መነጽርዎን ያውጡ።",
@@ -972,6 +1031,30 @@ export const translations: Record<Lang, Copy> = {
         geometric: { name: "Jiyoometirii", description: "Leensii heksaagoonii laafaa fi boca ammayyaa." },
       },
       colors: { ink: "Gurraacha", tortoise: "Buna magariisa", gold: "Warqee laafaa" },
+      dock: {
+        frameGroup: "Fureemii",
+        lensesGroup: "Leensota",
+        colorLabel: "Halluu",
+        clearLabel: "Ifaa",
+        clearSub: "Guyyaa guyyaa",
+        solidLabel: "Dukkana guutuu",
+        gradientLabel: "Dukkana jijjiiramaa",
+        colorsCount: "Halluu {count}",
+        lensNames: {
+          everyday: "Guyyaa guyyaa",
+          smoke: "Gurraacha",
+          espresso: "Buna",
+          navy: "Cuquliisa",
+          peach: "Piichii",
+          mist: "Ifaa laafaa",
+          slate: "Daalachaa",
+          plum: "Pilaamii",
+          steel: "Cuquliisa sibiilaa",
+          rose: "Roozii",
+          seafoam: "Magariisa galaanaa",
+          sky: "Cuquliisa samii",
+        },
+      },
       tipsTitle: "Fakkeenya ifaafi",
       tips: [
         "Ifa uumamaa walqixa barbaaduu fi fuullee kee amma jiru baasi.",
@@ -1258,6 +1341,30 @@ export const translations: Record<Lang, Copy> = {
         geometric: { name: "ጂዎሜትሪክ", description: "ለስላሳ ሽዱሽተ መዝንታት ሌንሳትን ዘመናዊ ቅርጽን።" },
       },
       colors: { ink: "ጸሊም", tortoise: "ዕንበባ ቡናዊ", gold: "ለስላሳ ወርቃዊ" },
+      dock: {
+        frameGroup: "ፍሬም",
+        lensesGroup: "ሌንሳት",
+        colorLabel: "ሕብሪ",
+        clearLabel: "ንጹር",
+        clearSub: "መዓልታዊ",
+        solidLabel: "ምሉእ ጽላሎት",
+        gradientLabel: "ተቀላቓሊ ጽላሎት",
+        colorsCount: "{count} ሕብርታት",
+        lensNames: {
+          everyday: "መዓልታዊ",
+          smoke: "ጸሊም",
+          espresso: "ቡናዊ",
+          navy: "ሰማያዊ",
+          peach: "ፒች",
+          mist: "ቀሊል ንጹር",
+          slate: "ሓሙኽሽታይ",
+          plum: "ፕላም",
+          steel: "ብረታዊ ሰማያዊ",
+          rose: "ሮዝ",
+          seafoam: "ባሕሪ ሓምላይ",
+          sky: "ሰማይ ሰማያዊ",
+        },
+      },
       tipsTitle: "ንጽቡቕ ኣብነት",
       tips: [
         "ተኸዳሉ ተፈጥሯዊ ብርሃን ድህሰሱ እሞ ዘለኹምዎ መነጽር ኣወግዱ።",

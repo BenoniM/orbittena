@@ -256,8 +256,26 @@ function buildLensMesh(id: FrameId, side: 1 | -1, spec: FrameSpec, material: THR
   const bulge = 0.0022;
   const contour = buildContourPoints(id, side, spec, 0.0004, segments);
 
-  // Gently curved convex optical lens so real-world room lights sweep naturally across the glass.
+  // Compute exact contour bounds so gradient tints sweep edge-to-edge on every frame shape.
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
+  for (const pt of contour) {
+    if (pt.x < minX) minX = pt.x;
+    if (pt.x > maxX) maxX = pt.x;
+    if (pt.y < minY) minY = pt.y;
+    if (pt.y > maxY) maxY = pt.y;
+  }
+  const spanX = Math.max(1e-5, maxX - minX);
+  const spanY = Math.max(1e-5, maxY - minY);
+
+  // Gently curved convex optical lens with normalized UVs so gradient tints sweep cleanly top to bottom.
   const positions: number[] = [0, 0, bulge];
+  const uvs: number[] = [
+    Math.min(1, Math.max(0, (0 - minX) / spanX)),
+    Math.min(1, Math.max(0, (0 - minY) / spanY)),
+  ];
   const indices: number[] = [];
 
   for (let r = 1; r <= rings; r++) {
@@ -265,7 +283,13 @@ function buildLensMesh(id: FrameId, side: 1 | -1, spec: FrameSpec, material: THR
     const z = (1 - t * t) * bulge;
     for (let s = 0; s < segments; s++) {
       const pt = contour[s]!;
-      positions.push(pt.x * t, pt.y * t, z);
+      const x = pt.x * t;
+      const y = pt.y * t;
+      positions.push(x, y, z);
+      uvs.push(
+        Math.min(1, Math.max(0, (x - minX) / spanX)),
+        Math.min(1, Math.max(0, (y - minY) / spanY)),
+      );
     }
   }
 
@@ -285,6 +309,7 @@ function buildLensMesh(id: FrameId, side: 1 | -1, spec: FrameSpec, material: THR
 
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
   const mesh = new THREE.Mesh(geometry, material);
