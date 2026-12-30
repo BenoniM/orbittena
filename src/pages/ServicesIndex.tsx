@@ -63,9 +63,6 @@ export default function ServicesIndex() {
           };
         })}
       />
-      <div className="container py-14">
-        <p className="notice">{t.pages.services.notice}</p>
-      </div>
     </>
   );
 }
